@@ -1,0 +1,21 @@
+# claude_stats
+# 2-4 big numbers, each `value` + `caption`.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_stats.yaml
+# Build:  python -m olf_dsl build claude_stats.yaml -o claude_stats_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_stats (cream)'
+pages:
+- template: claude_stats
+  params:
+    theme: claude-cream
+    eyebrow: '02'
+    title: Water by the numbers
+    stats:
+    - value: 71%
+      caption: of Earth's surface is covered by water
+    - value: 97%
+      caption: of that water is salt water in the oceans
+    - value: 9 days
+      caption: is about how long a water molecule stays in the air

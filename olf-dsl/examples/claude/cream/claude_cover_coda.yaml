@@ -1,0 +1,16 @@
+# claude_cover_coda
+# Closing (full bleed): same scrim composition as cover_caption; statement (<=2 lines) + contact row.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_cover_coda.yaml
+# Build:  python -m olf_dsl build claude_cover_coda.yaml -o claude_cover_coda_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_cover_coda (cream)'
+pages:
+- template: claude_cover_coda
+  params:
+    theme: claude-cream
+    eyebrow: Closing
+    counter: 12 / 12
+    statement: See you at the river
+    contact: [rivera@school.example, school.example/unit3]

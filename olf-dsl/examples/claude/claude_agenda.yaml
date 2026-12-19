@@ -1,0 +1,30 @@
+# claude_agenda
+# Numbered agenda, 2-6 rows. A row with `page: N` becomes a link to page N of THIS file (pages 2-3 below are stubs so the links resolve).
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_agenda.yaml -o claude_agenda.olf
+dsl: 1
+meta:
+  title: 'Example: claude_agenda'
+pages:
+- template: claude_agenda
+  params:
+    eyebrow: Today
+    title: Lesson plan
+    items:
+    - title: The four stages
+      text: What happens at each step of the cycle
+      page: 2
+    - title: By the numbers
+      text: Three facts about Earth's water
+      page: 3
+    - title: Build a model
+      text: A water cycle in a bag
+- template: claude_section
+  params:
+    number: '02'
+    title: Stub page 2 (agenda row 1 links here)
+- template: claude_section
+  params:
+    number: '03'
+    title: Stub page 3 (agenda row 2 links here)

@@ -1,0 +1,41 @@
+# claude_table
+# Hairline table. 2-6 headers, 1-8 rows (each row has one cell per header). `widths` = relative column weights, `mono_cols` = 0-based columns set in monospace.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_table.yaml
+# Build:  python -m olf_dsl build claude_table.yaml -o claude_table_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_table (cream)'
+pages:
+- template: claude_table
+  params:
+    theme: claude-cream
+    eyebrow: '04'
+    title: The stages at a glance
+    headers:
+    - Stage
+    - Change
+    - Energy
+    - Everyday example
+    widths:
+    - 22
+    - 26
+    - 16
+    - 36
+    rows:
+    - - Evaporation
+      - liquid to gas
+      - heat in
+      - a puddle drying up
+    - - Condensation
+      - gas to liquid
+      - heat out
+      - fog on a cold mirror
+    - - Precipitation
+      - falls from clouds
+      - gravity
+      - a thunderstorm
+    - - Collection
+      - gathers on land and sea
+      - gravity
+      - a river reaching the ocean

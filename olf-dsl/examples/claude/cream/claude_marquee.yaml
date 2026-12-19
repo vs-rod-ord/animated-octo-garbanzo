@@ -1,0 +1,18 @@
+# claude_marquee
+# Opening: ghost numeral at right, accent bar, large left title (1-3 lines), optional short lead.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_marquee.yaml
+# Build:  python -m olf_dsl build claude_marquee.yaml -o claude_marquee_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_marquee (cream)'
+pages:
+- template: claude_marquee
+  params:
+    theme: claude-cream
+    eyebrow: Unit 3
+    counter: 01 / 12
+    numeral: "03"
+    title: Earth systems
+    lead: Rock, soil and water, and how they shape the land.
+    source: Grade 5 Science

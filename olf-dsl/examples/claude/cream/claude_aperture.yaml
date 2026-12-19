@@ -1,0 +1,25 @@
+# claude_aperture
+# Thin-ring donut with the TOTAL in the hole and a ledger that is the legend. 3-5 segments (name, value, optional detail) summing to exactly 100, sorted descending from 12 o'clock; `accent` marks one segment. Names max 18 chars.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_aperture.yaml
+# Build:  python -m olf_dsl build claude_aperture.yaml -o claude_aperture_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_aperture (cream)'
+pages:
+- template: claude_aperture
+  params:
+    theme: claude-cream
+    eyebrow: Composition
+    title: Where lessons get delivered
+    reading: Share of lessons by delivery mode
+    total: 14.2k
+    unit: lessons per week
+    accent: 0
+    source: Platform logs
+    counter: 11 / 18
+    segments:
+    - {name: In the classroom, value: 46, detail: 6.5k lessons}
+    - {name: Online live, value: 27, detail: 3.8k lessons}
+    - {name: Self-paced, value: 18, detail: 2.6k lessons}
+    - {name: Hybrid, value: 9, detail: 1.3k lessons}

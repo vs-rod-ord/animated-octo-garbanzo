@@ -1,0 +1,15 @@
+# claude_cover_caption
+# Opening (full bleed): image (`src`) or an atmosphere of translucent glows, bottom scrim built from stacked translucent bands, title (<=2 lines) + mono caption line. Dark by default.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_cover_caption.yaml -o claude_cover_caption.olf
+dsl: 1
+meta:
+  title: 'Example: claude_cover_caption'
+pages:
+- template: claude_cover_caption
+  params:
+    eyebrow: Grade 5 Science
+    counter: 01 / 12
+    title: Twelve sites, one network
+    caption: Java corridor - June 2026

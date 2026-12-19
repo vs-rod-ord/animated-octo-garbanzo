@@ -1,0 +1,24 @@
+# claude_crossover
+# Slope chart: exactly 2 time points, 3-5 series on one linear scale, one accent series (the only one with a delta).
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_crossover.yaml
+# Build:  python -m olf_dsl build claude_crossover.yaml -o claude_crossover_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_crossover (cream)'
+pages:
+- template: claude_crossover
+  params:
+    theme: claude-cream
+    eyebrow: Change
+    title: Reading scores rose most in Hillcrest
+    reading: Mean reading score, same scale for every school
+    poles: [Fall 2025, Spring 2026]
+    accent: 3
+    source: District assessments
+    counter: 13 / 18
+    series:
+    - {name: Northfield, start: 71, end: 74}
+    - {name: Eastbank, start: 68, end: 69}
+    - {name: Riverside, start: 75, end: 74}
+    - {name: Hillcrest, start: 58, end: 72}

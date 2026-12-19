@@ -1,0 +1,23 @@
+# claude_quartet
+# Exactly 4 small-multiple area charts on ONE shared y-scale (the tallest peak sets it); `accent` marks the panel the deck argues about; each series has name (max 14 chars) and 8-36 values; same number of points in every series.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_quartet.yaml
+# Build:  python -m olf_dsl build claude_quartet.yaml -o claude_quartet_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_quartet (cream)'
+pages:
+- template: claude_quartet
+  params:
+    theme: claude-cream
+    eyebrow: Comparison
+    title: Four schools, one scale
+    reading: Weekly submitted assignments - same y-scale in every panel
+    accent: 3
+    source: Platform logs
+    counter: 07 / 12
+    series:
+    - {name: Northfield, values: [420, 450, 470, 500, 520, 540, 560, 580, 600, 620, 650, 740]}
+    - {name: Eastbank, values: [400, 410, 420, 430, 440, 450, 460, 470, 480, 490, 500, 690]}
+    - {name: Riverside, values: [500, 520, 540, 560, 580, 600, 610, 620, 625, 630, 620, 610]}
+    - {name: Hillcrest, values: [260, 280, 300, 340, 380, 430, 500, 580, 680, 770, 860, 940]}

@@ -1,0 +1,25 @@
+# claude_bar_ledger
+# 3-4 labelled horizontal bars drawn in true proportion; `highlight` (0-based) picks the accent bar; optional `display` text per item.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_bar_ledger.yaml -o claude_bar_ledger.olf
+dsl: 1
+meta:
+  title: 'Example: claude_bar_ledger'
+pages:
+- template: claude_bar_ledger
+  params:
+    eyebrow: Comparison
+    title: Where fresh water is found
+    highlight: 0
+    source: SOURCE - USGS WATER SCIENCE SCHOOL
+    items:
+    - label: Glaciers and ice caps
+      value: 68.7
+      display: 68.7%
+    - label: Groundwater
+      value: 30.1
+      display: 30.1%
+    - label: Surface water
+      value: 1.2
+      display: 1.2%

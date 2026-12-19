@@ -1,0 +1,21 @@
+# claude_hanging_numerals
+# Exactly 3 items; giant faint numerals 01-03 hang in the left gutter beside each title + text.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_hanging_numerals.yaml
+# Build:  python -m olf_dsl build claude_hanging_numerals.yaml -o claude_hanging_numerals_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_hanging_numerals (cream)'
+pages:
+- template: claude_hanging_numerals
+  params:
+    theme: claude-cream
+    eyebrow: Method
+    title: Three steps to a fair test
+    items:
+    - title: Change one thing
+      text: Pick a single variable and keep everything else exactly the same.
+    - title: Measure carefully
+      text: Record each result in the same units, using the same tool every time.
+    - title: Repeat the trial
+      text: Run it at least three times so one odd result does not mislead you.

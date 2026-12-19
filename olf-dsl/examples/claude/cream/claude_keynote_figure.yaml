@@ -1,0 +1,23 @@
+# claude_keynote_figure
+# One hero figure (autoscales 220pt down) with a label, optional reading, and a right rail of 2-3 supporting stats.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_keynote_figure.yaml
+# Build:  python -m olf_dsl build claude_keynote_figure.yaml -o claude_keynote_figure_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_keynote_figure (cream)'
+pages:
+- template: claude_keynote_figure
+  params:
+    theme: claude-cream
+    eyebrow: Results
+    value: 4.7x
+    label: FASTER THAN LAST YEAR
+    reading: Students finished the same set of problems in under a quarter of the time.
+    rail:
+    - value: 38 min
+      label: Average class session
+    - value: 12
+      label: Schools in the pilot
+    - value: 98%
+      label: Finished every task

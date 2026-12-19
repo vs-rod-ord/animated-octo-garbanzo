@@ -1,0 +1,18 @@
+# claude_echo_stack
+# Closing: one phrase (<=16 chars) repeated on 5 rows fading 10/18/32/55/100% ink; terminal punctuation in accent; 2-3 contact items in the footer.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_echo_stack.yaml
+# Build:  python -m olf_dsl build claude_echo_stack.yaml -o claude_echo_stack_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_echo_stack (cream)'
+pages:
+- template: claude_echo_stack
+  params:
+    theme: claude-cream
+    eyebrow: Thank you
+    counter: 18 / 18
+    phrase: Keep asking
+    punct: "."
+    contact: [rivera@school.example, school.example/unit3]
+    org: Grade 5 Science

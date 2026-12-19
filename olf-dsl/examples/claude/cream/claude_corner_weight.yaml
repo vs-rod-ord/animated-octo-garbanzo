@@ -1,0 +1,18 @@
+# claude_corner_weight
+# Opening: heavy 1-3 line title top-left, small presenter card bottom-right; nothing else.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_corner_weight.yaml
+# Build:  python -m olf_dsl build claude_corner_weight.yaml -o claude_corner_weight_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_corner_weight (cream)'
+pages:
+- template: claude_corner_weight
+  params:
+    theme: claude-cream
+    eyebrow: Strategy review
+    title: The long game
+    name: A. Rahman
+    card_lines:
+    - Head of platform
+    - Fathom - 12 Oct 2026

@@ -1,0 +1,15 @@
+# claude_exit_ticket
+# Closing prompt with 1-6 writing lines (default 4) and a NAME line (name_line: false hides it).
+# Students write on the lines with the pen. eyebrow defaults to "Exit ticket".
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_exit_ticket.yaml -o claude_exit_ticket.olf
+dsl: 1
+meta:
+  title: 'Example: claude_exit_ticket'
+pages:
+- template: claude_exit_ticket
+  params:
+    prompt: Explain in your own words how a raindrop returns to the ocean.
+    hint: Use at least two of today's vocabulary words.
+    lines: 4

@@ -1,0 +1,23 @@
+# claude_colloquy
+# Exactly 3 real question/answer pairs across a vertical axis: questions right-aligned and larger, answers left and quieter. Questions up to 44 chars, answers up to 170.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_colloquy.yaml
+# Build:  python -m olf_dsl build claude_colloquy.yaml -o claude_colloquy_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_colloquy (cream)'
+pages:
+- template: claude_colloquy
+  params:
+    theme: claude-cream
+    eyebrow: Questions
+    title: What teachers ask first
+    source: Staff forum
+    counter: 12 / 14
+    pairs:
+    - q: Where does my class data live?
+      a: On your school's servers, in your country. Nothing leaves unless you export it.
+    - q: What happens when the network drops?
+      a: Lessons are cached locally for 72 hours and sync again when the connection returns.
+    - q: Can we audit the grading rules?
+      a: Every rubric is stored with the lesson and can be opened and reviewed at any time.

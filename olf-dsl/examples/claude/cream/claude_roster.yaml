@@ -1,0 +1,21 @@
+# claude_roster
+# Team: 3-4 identical portrait frames (image `src` or an initials placeholder), name (<=20) and role (<=30, mono); the presenter goes first, not biggest.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_roster.yaml
+# Build:  python -m olf_dsl build claude_roster.yaml -o claude_roster_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_roster (cream)'
+pages:
+- template: claude_roster
+  params:
+    theme: claude-cream
+    eyebrow: Team
+    title: The core team
+    source: Grade 5 Science
+    counter: 12 / 12
+    members:
+    - {name: Ms. Rivera, role: Lead teacher}
+    - {name: Mr. Okafor, role: Lab coordinator}
+    - {name: Dr. Lindqvist, role: Museum educator}
+    - {name: Priya Shah, role: Parent liaison}

@@ -1,0 +1,22 @@
+# claude_tideline
+# One series as a straight-segment area (12-36 points) from a zero baseline, bleeding off the left edge; optional start label, end value + end label, and 3-5 time ticks given as {at: point index, label}.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_tideline.yaml -o claude_tideline.olf
+dsl: 1
+meta:
+  title: 'Example: claude_tideline'
+pages:
+- template: claude_tideline
+  params:
+    eyebrow: Trend
+    title: Weekly active classrooms
+    reading: Classrooms using the platform each week
+    end_label: May '26
+    ticks:
+    - {at: 3, label: Dec '24}
+    - {at: 10, label: Jun '25}
+    - {at: 17, label: Dec '25}
+    source: Platform logs
+    counter: 09 / 18
+    values: [2180, 2260, 2350, 2300, 2480, 2650, 2800, 2760, 3050, 3300, 3500, 3480, 3900, 4300, 4700, 4650, 5200, 5800, 6300, 6700, 7300, 8000, 8800, 9640]

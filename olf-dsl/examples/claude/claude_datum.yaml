@@ -1,0 +1,21 @@
+# claude_datum
+# Exactly 3 KPI bars: delivered as % of target against one vertical promise line (bars cap at 120%). Each row has `label`, `actual`, `target`, optional `target_label` and `display`; `accent` marks the row to argue about.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_datum.yaml -o claude_datum.olf
+dsl: 1
+meta:
+  title: 'Example: claude_datum'
+pages:
+- template: claude_datum
+  params:
+    eyebrow: Promised vs delivered
+    title: Where we landed against the plan
+    reading: Bars = delivered as % of target - line = the promise
+    accent: 1
+    source: Term report
+    counter: 11 / 12
+    rows:
+    - {label: Classes live, target_label: "Target 6,250", actual: 6500, target: 6250}
+    - {label: Teacher certs, target_label: "Target 2,000", actual: 1740, target: 2000}
+    - {label: Uptime, target_label: "Target 99.9%", actual: 99.95, target: 99.9, display: 99.95 / 99.9}

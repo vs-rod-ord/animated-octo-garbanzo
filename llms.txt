@@ -94,6 +94,16 @@ request, then a worked example.
   [examples/frog_life_cycle.yaml](examples/frog_life_cycle.yaml),
   [examples/tables_animation_links.yaml](examples/tables_animation_links.yaml)
 
+## Designed templates (full engine, needs Python + pip or an MCP client)
+
+- [olf-dsl/README.md](olf-dsl/README.md) — the YAML engine with 87 templates: 82 designed
+  `claude_*` layouts plus 5 basic ones, CLI and MCP server. Not usable from a plain chat
+  sandbox; use the starter helpers above there.
+- [olf-dsl/examples/claude/CATALOG.md](olf-dsl/examples/claude/CATALOG.md) — every
+  `claude_*` layout with its parameters and a ready YAML example
+- [olf-dsl/DSL_SPEC.md](olf-dsl/DSL_SPEC.md) — the engine's YAML language
+- [olf-dsl/GALLERIES.md](olf-dsl/GALLERIES.md) — ready-built `.olf` samples
+
 ## Meta
 
 - [_meta/status.md](_meta/status.md) — what has been verified, live test findings,

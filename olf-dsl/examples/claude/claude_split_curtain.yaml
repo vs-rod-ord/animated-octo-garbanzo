@@ -1,0 +1,19 @@
+# claude_split_curtain
+# Closing: 1-2 line statement over an inverted ribbon with exactly 3 contact cells.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_split_curtain.yaml -o claude_split_curtain.olf
+dsl: 1
+meta:
+  title: 'Example: claude_split_curtain'
+pages:
+- template: claude_split_curtain
+  params:
+    eyebrow: Closing
+    counter: 18 / 18
+    statement: See you in the lab
+    sub: Bring one question about the land you walk past every day.
+    contacts:
+    - {label: Email, value: rivera@school.example}
+    - {label: Docs, value: school.example/unit3}
+    - {label: Channel, value: "#grade5-science"}

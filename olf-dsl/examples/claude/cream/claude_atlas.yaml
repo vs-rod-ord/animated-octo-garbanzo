@@ -1,0 +1,20 @@
+# claude_atlas
+# Opening: survey-sheet grid, 4 corner references, crosshair + tag, lower-left title and optional lead.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_atlas.yaml
+# Build:  python -m olf_dsl build claude_atlas.yaml -o claude_atlas_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_atlas (cream)'
+pages:
+- template: claude_atlas
+  params:
+    theme: claude-cream
+    refs:
+    - 06 S
+    - 106 E
+    - 6 12 S
+    - Plate 01 / 12
+    tag: Sector 7 - North coast
+    title: Coverage is a map before it is a number
+    lead: Where the network reaches today, and where it does not.

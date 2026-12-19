@@ -1,0 +1,19 @@
+# claude_lexicon
+# Dictionary-entry slide: lowercase headword, pronunciation, exactly 2 numbered senses (1 muted, 2 emphasised), optional usage line.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_lexicon.yaml
+# Build:  python -m olf_dsl build claude_lexicon.yaml -o claude_lexicon_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_lexicon (cream)'
+pages:
+- template: claude_lexicon
+  params:
+    theme: claude-cream
+    eyebrow: Key term
+    term: Photosynthesis
+    pron: /fo-to-SIN-the-sis/  noun
+    senses:
+    - How most people use it - plants eating sunlight.
+    - In this unit - the process by which plants turn light, water and carbon dioxide into sugar and oxygen.
+    usage: Leaves are the factories where photosynthesis takes place.

@@ -1,0 +1,19 @@
+# claude_recap_rail
+# Recap close: statement, a rail of 3-6 labelled nodes (every part of the deck; the LAST node is an open ring = the next step), optional coda, contact and org.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_recap_rail.yaml
+# Build:  python -m olf_dsl build claude_recap_rail.yaml -o claude_recap_rail_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_recap_rail (cream)'
+pages:
+- template: claude_recap_rail
+  params:
+    theme: claude-cream
+    eyebrow: In closing
+    counter: 12 / 12
+    statement: The whole arc.
+    nodes: [Inertia, Depth, Execution, Proof, Next]
+    coda: Start small, prove it, then let the routine spread.
+    contact: hello@school.example - school.example
+    org: Northbeam

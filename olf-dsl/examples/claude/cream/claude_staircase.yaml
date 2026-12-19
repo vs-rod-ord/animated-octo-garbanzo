@@ -1,0 +1,23 @@
+# claude_staircase
+# 3-4 strictly ordered steps descending to the right; position replaces arrows. Titles up to ~24 chars, descriptions 1-2 lines.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_staircase.yaml
+# Build:  python -m olf_dsl build claude_staircase.yaml -o claude_staircase_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_staircase (cream)'
+pages:
+- template: claude_staircase
+  params:
+    theme: claude-cream
+    eyebrow: Rollout
+    title: Rollout, in order
+    steps:
+    - title: Pilot site
+      text: One classroom proves the routine works.
+    - title: Corridor of five
+      text: A whole hallway adopts the same schedule.
+    - title: Whole school
+      text: Every teacher uses the shared template.
+    - title: Every campus
+      text: The district reuses the same playbook.

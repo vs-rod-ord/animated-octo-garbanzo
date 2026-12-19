@@ -1,0 +1,18 @@
+# claude_postscript
+# Closing: first-person statement (<=2 lines), optional coda, one named signatory, one P.S. with exactly one ask (<=90 chars).
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_postscript.yaml -o claude_postscript.olf
+dsl: 1
+meta:
+  title: 'Example: claude_postscript'
+pages:
+- template: claude_postscript
+  params:
+    eyebrow: Closing
+    counter: 18 / 18
+    statement: That's the whole story.
+    coda: Rock, soil and water are the same story told at three speeds. Pick the speed you want your class to hear first.
+    name: Ms. Rivera
+    role: Grade 5 science lead
+    ps: Reply by Friday with the lab date that suits your class.

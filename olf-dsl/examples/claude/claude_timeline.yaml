@@ -1,0 +1,31 @@
+# claude_timeline
+# Horizontal timeline, 3-6 events (label, title required, text). `current` (0-based, optional)
+# marks progress: earlier dots filled gray, current accent, later dots outlined.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_timeline.yaml -o claude_timeline.olf
+dsl: 1
+meta:
+  title: 'Example: claude_timeline'
+pages:
+- template: claude_timeline
+  params:
+    eyebrow: History
+    title: The path to flight
+    current: 2
+    events:
+    - label: 1783
+      title: Balloon
+      text: The Montgolfier brothers carry the first passengers.
+    - label: 1853
+      title: Glider
+      text: George Cayley's glider carries a person aloft.
+    - label: 1903
+      title: Airplane
+      text: The Wright brothers fly a powered, controlled aircraft.
+    - label: 1947
+      title: Supersonic
+      text: Chuck Yeager breaks the sound barrier.
+    - label: 1969
+      title: Moon
+      text: Apollo 11 lands humans on the Moon.

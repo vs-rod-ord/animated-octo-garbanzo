@@ -1,0 +1,21 @@
+# claude_video_filmstrip
+# Video (poster frames): headline (1 line), one main player frame, rail of 2-3 further clips (title <=22, duration MM:SS). `url` links the caption.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_video_filmstrip.yaml
+# Build:  python -m olf_dsl build claude_video_filmstrip.yaml -o claude_video_filmstrip_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_video_filmstrip (cream)'
+pages:
+- template: claude_video_filmstrip
+  params:
+    theme: claude-cream
+    eyebrow: Screening
+    counter: 05 / 12
+    title: Three short films on erosion
+    caption: Main film - Glacier valley - 3:20
+    url: https://www.youtube.com/watch?v=WnylmTBSlD0
+    rail:
+    - {title: Coastal cliffs, duration: "2:05"}
+    - {title: River delta, duration: "1:48"}
+    - {title: Desert dunes, duration: "2:31"}

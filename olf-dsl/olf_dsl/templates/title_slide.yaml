@@ -1,0 +1,22 @@
+description: Centered title slide with optional subtitle (from title_01_centered_minimal)
+params:
+  title: {required: true}
+  subtitle: {default: ""}
+  theme: {default: light}
+page:
+  background: "{{theme_bg}}"
+  elements:
+    - text:
+        content: "{{title}}"
+        role: title
+        align: center
+        color: "{{theme_fg}}"
+        at: [80, 420]
+    - _if: subtitle
+      text:
+        content: "{{subtitle}}"
+        role: body
+        align: center
+        color: "{{theme_muted}}"
+        at: [80, 560]
+        width: 1760

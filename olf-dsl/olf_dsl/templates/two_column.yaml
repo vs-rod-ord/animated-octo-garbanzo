@@ -1,0 +1,26 @@
+description: Title + two bullet columns (from bullet_04_two_column)
+params:
+  title: {required: true}
+  left: {required: true}
+  right: {required: true}
+  theme: {default: light}
+page:
+  background: "{{theme_bg}}"
+  elements:
+    - text:
+        content: "{{title}}"
+        role: heading
+        color: "{{theme_fg}}"
+        at: [80, 60]
+    - bullets:
+        items: "{{left}}"
+        color: "{{theme_fg}}"
+        bullet_color: "{{theme_accent}}"
+        at: [100, 220]
+        width: 840
+    - bullets:
+        items: "{{right}}"
+        color: "{{theme_fg}}"
+        bullet_color: "{{theme_accent}}"
+        at: [1000, 220]
+        width: 840

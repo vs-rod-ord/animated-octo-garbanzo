@@ -1,0 +1,24 @@
+# claude_gamut
+# Range rows (3-5): band min..max with a median tick on one zero-poled scale; the reading line must state the band definition once; `accent` marks the row whose spread is the story.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_gamut.yaml
+# Build:  python -m olf_dsl build claude_gamut.yaml -o claude_gamut_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_gamut (cream)'
+pages:
+- template: claude_gamut
+  params:
+    theme: claude-cream
+    eyebrow: Spread
+    title: Same median, different weather
+    reading: Minutes to finish - p5 to p95 band, median tick
+    unit: 0 min
+    accent: 3
+    source: Exam sittings
+    counter: 10 / 12
+    rows:
+    - {label: Maths, min: 4, median: 6, max: 9}
+    - {label: Science, min: 5, median: 7, max: 11}
+    - {label: English, min: 4, median: 6, max: 8}
+    - {label: History, min: 6, median: 7, max: 21}

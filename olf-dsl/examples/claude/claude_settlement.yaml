@@ -1,0 +1,19 @@
+# claude_settlement
+# Closing as a settled account: exactly 3 rows (shown / asked / unlocked; the ASKED row is the accent row and must hold the real ask), double rule, then the spoken last line (max 40 chars). Entries max 42 chars.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_settlement.yaml -o claude_settlement.olf
+dsl: 1
+meta:
+  title: 'Example: claude_settlement'
+pages:
+- template: claude_settlement
+  params:
+    eyebrow: Close of file
+    contact: Teacher team - hello@school.example - 12 Oct 2026
+    counter: 12 / 12
+    rows:
+    - {label: Shown, text: Twelve classes ran the routine all term}
+    - {label: Asked, text: Two hours of planning time per week}
+    - {label: Unlocked, text: Eight more classes join by December}
+    line: One vote settles it.
