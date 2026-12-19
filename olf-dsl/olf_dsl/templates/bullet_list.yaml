@@ -1,0 +1,21 @@
+description: Title + bulleted items (from bullet_0x layouts + days_of_week study)
+params:
+  title: {required: true}
+  items: {required: true}
+  bullet: {default: circle}
+  theme: {default: light}
+page:
+  background: "{{theme_bg}}"
+  elements:
+    - text:
+        content: "{{title}}"
+        role: heading
+        color: "{{theme_fg}}"
+        at: [80, 60]
+    - bullets:
+        items: "{{items}}"
+        bullet: "{{bullet}}"
+        color: "{{theme_fg}}"
+        bullet_color: "{{theme_accent}}"
+        at: [120, 220]
+        width: 1600

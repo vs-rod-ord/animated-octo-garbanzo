@@ -1,0 +1,22 @@
+# claude_ascent
+# Cumulative actual vs a straight-line plan to a committed target. `today` = elapsed share (0-1); `actual` = 8-24 cumulative values from start to today. Plan-at-today, actual and gap are computed.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_ascent.yaml
+# Build:  python -m olf_dsl build claude_ascent.yaml -o claude_ascent_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_ascent (cream)'
+pages:
+- template: claude_ascent
+  params:
+    theme: claude-cream
+    eyebrow: Progress
+    title: Enrolment is 880 behind plan
+    reading: Cumulative enrolments against the committed 6,000
+    target: 6000
+    today: 0.58
+    start: Jan 2026
+    end: Dec 2026
+    source: Enrolment system
+    counter: 15 / 18
+    actual: [0, 150, 340, 600, 880, 1200, 1560, 1950, 2300, 2600]

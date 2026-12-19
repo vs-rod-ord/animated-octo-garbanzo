@@ -1,0 +1,17 @@
+# claude_video_letterbox
+# Video (YouTube widget over a poster frame; drop `url` for the poster alone): 1-line title, full-bleed 1920x520 cinemascope band, caption (<=60) left and runtime right. A `src` image should already be cropped to the band's ratio.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_video_letterbox.yaml -o claude_video_letterbox.olf
+dsl: 1
+meta:
+  title: 'Example: claude_video_letterbox'
+pages:
+- template: claude_video_letterbox
+  params:
+    eyebrow: Panorama
+    counter: 06 / 12
+    title: The valley from above
+    caption: Drone survey - June 2026
+    runtime: "1:52"
+    url: https://www.youtube.com/watch?v=WnylmTBSlD0

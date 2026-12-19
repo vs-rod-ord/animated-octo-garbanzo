@@ -1,0 +1,22 @@
+# claude_checklist
+# Checkbox list, 1-8 items. Each item is a string or {text, done: true}. 6+ items switch to two columns.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_checklist.yaml
+# Build:  python -m olf_dsl build claude_checklist.yaml -o claude_checklist_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_checklist (cream)'
+pages:
+- template: claude_checklist
+  params:
+    theme: claude-cream
+    eyebrow: Learning goals
+    title: I can
+    items:
+    - text: Name the four stages of the water cycle.
+      done: true
+    - text: Explain what causes evaporation.
+      done: true
+    - text: Describe how clouds form.
+    - text: Draw and label the cycle from memory.
+    - text: Give an everyday example of each stage.

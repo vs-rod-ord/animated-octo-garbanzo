@@ -1,0 +1,21 @@
+# claude_split_ledger
+# Opening (full height): inverted left panel (kicker + 2-4 meta lines), 2-char numeral straddling the seam, title right.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_split_ledger.yaml
+# Build:  python -m olf_dsl build claude_split_ledger.yaml -o claude_split_ledger_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_split_ledger (cream)'
+pages:
+- template: claude_split_ledger
+  params:
+    theme: claude-cream
+    eyebrow: Grade 5 Science
+    counter: 01 / 12
+    numeral: "03"
+    meta:
+    - Earth systems
+    - 12 Oct 2026
+    - Ms. Rivera
+    title: Rock, soil, water
+    lead: Three materials, one story about how land is made.

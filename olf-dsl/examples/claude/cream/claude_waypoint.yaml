@@ -1,0 +1,18 @@
+# claude_waypoint
+# Section: centred title over a 3-7 stop journey line; `current` (1-based) is the only labelled stop. No framing sentence. `part` defaults to 'Part N of M'.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_waypoint.yaml
+# Build:  python -m olf_dsl build claude_waypoint.yaml -o claude_waypoint_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_waypoint (cream)'
+pages:
+- template: claude_waypoint
+  params:
+    theme: claude-cream
+    deck: Earth systems
+    counter: 05 / 24
+    total: 5
+    current: 3
+    title: Evidence
+    label: Weathering

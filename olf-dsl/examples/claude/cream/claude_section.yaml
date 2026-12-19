@@ -1,0 +1,21 @@
+# claude_section
+# Section divider: ghost numeral, title, lead, and a progress rail. `rail` = labels, `current` = 0-based active label.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_section.yaml
+# Build:  python -m olf_dsl build claude_section.yaml -o claude_section_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_section (cream)'
+pages:
+- template: claude_section
+  params:
+    theme: claude-cream
+    number: '01'
+    title: The four stages
+    lead: Water never leaves Earth. It only changes form and place.
+    rail:
+    - Stages
+    - Numbers
+    - Model
+    - Check
+    current: 0

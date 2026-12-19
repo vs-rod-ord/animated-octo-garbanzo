@@ -1,0 +1,21 @@
+# claude_index_ledger
+# Contents page at display scale: 4-6 rows, `current` row bright with an accent bar, others faint. A row may be {title, page: N} to link to page N.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_index_ledger.yaml -o claude_index_ledger.olf
+dsl: 1
+meta:
+  title: 'Example: claude_index_ledger'
+pages:
+- template: claude_index_ledger
+  params:
+    kicker: Part three
+    counter: 06 / 14
+    current: 2
+    framing: Next up - turning the plan into a weekly routine.
+    rows:
+    - Inertia
+    - Depth
+    - Execution
+    - Proof
+    - Next

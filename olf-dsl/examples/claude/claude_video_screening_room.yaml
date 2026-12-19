@@ -1,0 +1,16 @@
+# claude_video_screening_room
+# Video (YouTube widget over a poster frame; drop `url` for the poster alone): centred 16:9 player frame, program line (title <=36, meta <=32) below; nothing else on the slide.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_video_screening_room.yaml -o claude_video_screening_room.olf
+dsl: 1
+meta:
+  title: 'Example: claude_video_screening_room'
+pages:
+- template: claude_video_screening_room
+  params:
+    eyebrow: Screening
+    counter: 07 / 12
+    title: How a canyon is carved
+    meta: 3:40 - sound on
+    url: https://www.youtube.com/watch?v=WnylmTBSlD0

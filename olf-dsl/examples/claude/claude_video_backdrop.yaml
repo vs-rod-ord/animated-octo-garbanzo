@@ -1,0 +1,16 @@
+# claude_video_backdrop
+# Video (poster frame): full-bleed poster (`src`) or atmosphere under a uniform + bottom scrim, 1-2 line statement and ONE outlined watch chip naming the runtime. `url` becomes a text link on the chip (unverified from a generator). Dark by default.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_video_backdrop.yaml -o claude_video_backdrop.olf
+dsl: 1
+meta:
+  title: 'Example: claude_video_backdrop'
+pages:
+- template: claude_video_backdrop
+  params:
+    eyebrow: Field film
+    counter: 02 / 12
+    statement: Watch the river move
+    chip: Watch the film - 2:40
+    url: https://www.youtube.com/watch?v=WnylmTBSlD0

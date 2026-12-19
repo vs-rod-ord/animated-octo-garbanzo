@@ -1,0 +1,15 @@
+# claude_whisper
+# Quietest close: one centred line (max 60 chars, sentence case, one line), a tiny accent square, optional contact and counter. Nothing else.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_whisper.yaml
+# Build:  python -m olf_dsl build claude_whisper.yaml -o claude_whisper_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_whisper (cream)'
+pages:
+- template: claude_whisper
+  params:
+    theme: claude-cream
+    counter: 12 / 12
+    statement: Thank you for the hour.
+    contact: hello@school.example - @schoolteam

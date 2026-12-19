@@ -1,0 +1,29 @@
+# claude_annals
+# Vertical chronicle: 3-4 dated entries (year, title, optional text) down a spine; the last entry is 'today' in accent. Optional tracked mono footer (`source`, `counter`).
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_annals.yaml
+# Build:  python -m olf_dsl build claude_annals.yaml -o claude_annals_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_annals (cream)'
+pages:
+- template: claude_annals
+  params:
+    theme: claude-cream
+    eyebrow: Timeline
+    title: Seven years to the national grid
+    source: Program history
+    counter: 09 / 12
+    events:
+    - year: '2019'
+      title: First traffic pilot
+      text: Twelve intersections tested the idea for one year.
+    - year: '2021'
+      title: Provincial rollout
+      text: Four provinces adopted the shared standard.
+    - year: '2024'
+      title: The 4,000-camera mark
+      text: Analytics moved from the edge to regional hubs.
+    - year: '2026'
+      title: National grid, phase 1
+      text: Eight ministries now share a single data layer.

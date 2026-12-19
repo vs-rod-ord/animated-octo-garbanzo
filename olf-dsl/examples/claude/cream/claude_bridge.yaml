@@ -1,0 +1,23 @@
+# claude_bridge
+# Waterfall: `start`, 2-4 signed `steps` (at most one negative), `end`. The arithmetic must close exactly (the validator checks it). Labels max 12 chars.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_bridge.yaml
+# Build:  python -m olf_dsl build claude_bridge.yaml -o claude_bridge_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_bridge (cream)'
+pages:
+- template: claude_bridge
+  params:
+    theme: claude-cream
+    eyebrow: Bridge
+    title: How the class list reached 640
+    reading: Students enrolled, term one to term two
+    source: Registrar
+    counter: 10 / 12
+    start: {label: Term one, value: 420}
+    steps:
+    - {label: New intake, value: 180}
+    - {label: Transfers in, value: 90}
+    - {label: Left, value: -50}
+    end: {label: Term two, value: 640}

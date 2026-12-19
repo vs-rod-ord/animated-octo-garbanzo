@@ -57,6 +57,14 @@ Layer 1 templates: `title_slide`, `bullet_list`, `two_column`, `section_marker`,
 `blank`. Layer 3 `raw:` is a literal `content.json` element passthrough, usable
 for anything not in Layer 2.
 
+**Designed layout templates** (the 82 `claude_*` layouts: title, agenda, cards,
+timeline, charts, quiz and more) exist only in the full engine in
+[`olf-dsl/`](olf-dsl/README.md), which needs Python with pip, or an MCP client. They
+are not part of this stdlib starter kit. If you can run that engine, use it;
+otherwise build with the helpers here. Catalogue:
+[`olf-dsl/examples/claude/CATALOG.md`](olf-dsl/examples/claude/CATALOG.md); ready-built
+samples: [`olf-dsl/GALLERIES.md`](olf-dsl/GALLERIES.md).
+
 **SVG** (vector icons/shapes via `AI-pen`, and SVG `image` elements) is covered
 outside the DSL: read [`elements/ai-pen.md`](elements/ai-pen.md),
 [`elements/svg-image.md`](elements/svg-image.md) and

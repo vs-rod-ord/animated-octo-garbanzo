@@ -1,0 +1,19 @@
+# claude_monolith
+# Opening: symmetric. Plumb line, centred 1-2 line title, tracked inscription, 4 corner labels (all required).
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_monolith.yaml
+# Build:  python -m olf_dsl build claude_monolith.yaml -o claude_monolith_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_monolith (cream)'
+pages:
+- template: claude_monolith
+  params:
+    theme: claude-cream
+    corners:
+    - Grade 5 Science
+    - 12 Oct 2026
+    - Ms. Rivera - Room 204
+    - 01 / 12
+    title: Deep time
+    inscription: Four and a half billion years in one lesson

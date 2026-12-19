@@ -1,0 +1,25 @@
+# claude_wings
+# Butterfly: 2 groups x 4-6 shared categories on ONE mirrored scale, one accent row (both bars). Normalise both sides to the same basis and say so in `reading`.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_wings.yaml
+# Build:  python -m olf_dsl build claude_wings.yaml -o claude_wings_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_wings (cream)'
+pages:
+- template: claude_wings
+  params:
+    theme: claude-cream
+    eyebrow: Contrast
+    title: Primary pupils read more, secondary pupils game more
+    reading: Minutes per day, mean of each group
+    groups: [Primary, Secondary]
+    accent: 1
+    source: Time-use survey
+    counter: 18 / 18
+    rows:
+    - {name: Reading, left: 42, right: 18}
+    - {name: Gaming, left: 25, right: 71}
+    - {name: Homework, left: 30, right: 48}
+    - {name: Outdoor play, left: 64, right: 22}
+    - {name: Screens, left: 55, right: 90}

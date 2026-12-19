@@ -1,0 +1,17 @@
+# claude_counterpoise
+# Closing: right-aligned 2-3 line statement top-right against a 2-3 entry contact stack bottom-left; the diagonal stays empty.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_counterpoise.yaml -o claude_counterpoise.olf
+dsl: 1
+meta:
+  title: 'Example: claude_counterpoise'
+pages:
+- template: claude_counterpoise
+  params:
+    eyebrow: Closing
+    counter: 18 / 18
+    statement: Questions welcome
+    contacts:
+    - {label: Email, value: rivera@school.example}
+    - {label: Plan, value: school.example/unit3}

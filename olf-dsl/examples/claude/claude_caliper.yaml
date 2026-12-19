@@ -1,0 +1,25 @@
+# claude_caliper
+# Dumbbell rows (3-5): open square = then, filled square = now, one shared zero-poled scale; `accent` marks one row; `unit` labels the zero pole; `then_tag`/`now_tag` label the first row's markers.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_caliper.yaml -o claude_caliper.olf
+dsl: 1
+meta:
+  title: 'Example: claude_caliper'
+pages:
+- template: claude_caliper
+  params:
+    eyebrow: Change
+    title: Time to mark a test, then and now
+    reading: Median minutes per paper
+    unit: 0 min
+    then_tag: "2024"
+    now_tag: "2026"
+    accent: 3
+    source: Marking logs
+    counter: 09 / 12
+    rows:
+    - {label: Maths, then: 14, now: 6}
+    - {label: Science, then: 18, now: 7}
+    - {label: English, then: 11, now: 6}
+    - {label: History, then: 22, now: 9}

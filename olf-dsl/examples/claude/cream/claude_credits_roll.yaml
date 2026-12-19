@@ -1,0 +1,22 @@
+# claude_credits_roll
+# Closing: 1-line statement then 4-7 role/name credits (role <=22, name <=28) around a centre gutter.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_credits_roll.yaml
+# Build:  python -m olf_dsl build claude_credits_roll.yaml -o claude_credits_roll_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_credits_roll (cream)'
+pages:
+- template: claude_credits_roll
+  params:
+    theme: claude-cream
+    eyebrow: Credits
+    counter: 18 / 18
+    statement: Made together
+    credits:
+    - {role: Lesson design, name: Ms. Rivera}
+    - {role: Field trip, name: Parent volunteers}
+    - {role: Rock collection, name: The museum education team}
+    - {role: Lab safety, name: Mr. Okafor}
+    - {role: Best questions, name: Class 5B}
+    contact: [rivera@school.example, school.example/unit3]

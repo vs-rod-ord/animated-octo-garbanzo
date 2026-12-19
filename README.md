@@ -27,7 +27,13 @@ patterns/       whole-page recipes (multiple choice, menus, composites)
 examples/       worked examples and the JSON they produce
 starter/        paste-in Python helpers + validator + example build scripts
 _meta/          verification status and live test log
+olf-dsl/        the full YAML engine + designed templates and theme packs
+                (needs Python + pip or an MCP client; see olf-dsl/README.md)
+docs/           the GitHub Pages site, incl. docs/galleries/ (built .olf samples)
 ```
+
+**Designed layout templates** (`claude_*`) live in [`olf-dsl/`](olf-dsl/README.md).
+Download ready-built samples from the [galleries page](olf-dsl/GALLERIES.md).
 
 ## Try it
 

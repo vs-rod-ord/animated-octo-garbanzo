@@ -1,0 +1,26 @@
+description: Big section number + section title (from title_03_section_marker)
+params:
+  number: {required: true}
+  title: {required: true}
+  theme: {default: light}
+page:
+  background: "{{theme_bg}}"
+  elements:
+    - text:
+        content: "{{number}}"
+        role: title
+        size: 160
+        color: "{{theme_accent}}"
+        at: [160, 340]
+        width: 500
+    - text:
+        content: "{{title}}"
+        role: title
+        color: "{{theme_fg}}"
+        at: [160, 620]
+        width: 1600
+    - line:
+        from: [160, 580]
+        to: [560, 580]
+        color: "{{theme_accent}}"
+        width: 8

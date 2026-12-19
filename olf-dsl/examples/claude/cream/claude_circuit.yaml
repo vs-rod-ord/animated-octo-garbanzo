@@ -1,0 +1,21 @@
+# claude_circuit
+# Process: a real loop of exactly 4 stations clockwise from top-left (title <=12, optional note <=44); station 01 is the accent entry point; centre title names the loop.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_circuit.yaml
+# Build:  python -m olf_dsl build claude_circuit.yaml -o claude_circuit_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_circuit (cream)'
+pages:
+- template: claude_circuit
+  params:
+    theme: claude-cream
+    eyebrow: Process
+    title: The water cycle
+    source: Grade 5 Science
+    counter: 09 / 12
+    stations:
+    - {title: Evaporate, note: Sun lifts water from the sea}
+    - {title: Condense, note: Vapour cools into clouds}
+    - {title: Precipitate, note: Rain and snow fall}
+    - {title: Collect, note: Rivers carry it back to the sea}

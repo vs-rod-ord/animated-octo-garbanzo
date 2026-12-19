@@ -1,0 +1,20 @@
+# claude_horizon
+# Opening: one full-width rule is the horizon and the title stands on it. Title 1-2 lines; optional lead and 2-4 mono meta lines.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_horizon.yaml
+# Build:  python -m olf_dsl build claude_horizon.yaml -o claude_horizon_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_horizon (cream)'
+pages:
+- template: claude_horizon
+  params:
+    theme: claude-cream
+    eyebrow: Grade 5 Science
+    counter: 01 / 12
+    title: Standing on solid ground
+    lead: A first look at how rock, soil and water shape the land around us.
+    meta:
+    - Unit 3 - Earth systems
+    - 12 Oct 2026
+    - Room 204

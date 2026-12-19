@@ -1,0 +1,25 @@
+# claude_steps
+# 2-5 numbered step cards (str or {title, text}) with optional `notes` below.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_steps.yaml -o claude_steps.olf
+dsl: 1
+meta:
+  title: 'Example: claude_steps'
+pages:
+- template: claude_steps
+  params:
+    eyebrow: '05'
+    title: The journey of a raindrop
+    steps:
+    - title: Falls
+      text: Rain lands on a hillside.
+    - title: Flows
+      text: It runs downhill into a stream.
+    - title: Gathers
+      text: The stream joins a river and reaches the sea.
+    - title: Rises
+      text: The sun warms it back into vapor.
+    notes:
+    - Snow and ice can hold water for thousands of years.
+    - Plants release water vapor through their leaves.

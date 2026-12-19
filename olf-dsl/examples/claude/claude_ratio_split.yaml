@@ -1,0 +1,21 @@
+# claude_ratio_split
+# A before/after pair: muted figure left, accent figure right, delta chip between, optional reading line.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_ratio_split.yaml -o claude_ratio_split.olf
+dsl: 1
+meta:
+  title: 'Example: claude_ratio_split'
+pages:
+- template: claude_ratio_split
+  params:
+    eyebrow: Before and after
+    title: Reading speed after a term of practice
+    before:
+      value: 82
+      label: words per minute in September
+    after:
+      value: 121
+      label: words per minute in December
+    delta: +48%
+    reading: Steady daily practice moved the class median by nearly half.

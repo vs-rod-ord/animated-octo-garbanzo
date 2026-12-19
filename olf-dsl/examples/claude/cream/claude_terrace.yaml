@@ -1,0 +1,19 @@
+# claude_terrace
+# Histogram: 8-12 equal-width bins from a zero baseline; the modal bin is the only accent and carries the only count. `edges` = bins+1 labels (every other one printed).
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_terrace.yaml
+# Build:  python -m olf_dsl build claude_terrace.yaml -o claude_terrace_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_terrace (cream)'
+pages:
+- template: claude_terrace
+  params:
+    theme: claude-cream
+    eyebrow: Distribution
+    title: Most students finish in 12-15 minutes
+    reading: Minutes to finish the quiz - 240 students, one term
+    source: Quiz logs
+    counter: 12 / 18
+    bins: [6, 14, 28, 52, 61, 38, 21, 12, 6, 2]
+    edges: ['0', '3', '6', '9', '12', '15', '18', '21', '24', '27', 30+]

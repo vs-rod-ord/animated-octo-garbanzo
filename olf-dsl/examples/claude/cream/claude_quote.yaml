@@ -1,0 +1,16 @@
+# claude_quote
+# Pull quote with ghost quotation mark. Light by default; `variant: dark` flips it.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_quote.yaml
+# Build:  python -m olf_dsl build claude_quote.yaml -o claude_quote_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_quote (cream)'
+pages:
+- template: claude_quote
+  params:
+    theme: claude-cream
+    variant: dark
+    quote: Every drop you drink has already traveled around the world many times.
+    by: Class motto
+    role: Grade 5 Science

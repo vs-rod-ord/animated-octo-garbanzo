@@ -1,0 +1,19 @@
+# claude_terminal_frame
+# Closing (dark): hairline frame, 1-2 line statement, optional coda, exactly 3 contact cells (label + value).
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_terminal_frame.yaml -o claude_terminal_frame.olf
+dsl: 1
+meta:
+  title: 'Example: claude_terminal_frame'
+pages:
+- template: claude_terminal_frame
+  params:
+    eyebrow: Closing
+    counter: 18 / 18
+    statement: Let's build it.
+    coda: Pilot starts in January with three classrooms and one shared plan.
+    contacts:
+    - {label: Email, value: rivera@school.example}
+    - {label: Plan, value: school.example/unit3}
+    - {label: Next step, value: Pilot - 8 Jan}

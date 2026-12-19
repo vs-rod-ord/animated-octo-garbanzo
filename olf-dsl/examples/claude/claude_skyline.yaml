@@ -1,0 +1,25 @@
+# claude_skyline
+# 6-10 chronological columns in true proportion from a zero baseline. Only the first column and the accent column (default: last; `accent` is a 0-based index) carry value labels. Labels max 7 chars.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_skyline.yaml -o claude_skyline.olf
+dsl: 1
+meta:
+  title: 'Example: claude_skyline'
+pages:
+- template: claude_skyline
+  params:
+    eyebrow: Growth
+    title: Lessons run per term
+    reading: Thousands of lessons, spring 2022 to autumn 2026
+    source: School platform logs
+    counter: 07 / 18
+    items:
+    - {label: "Sp 22", value: 34}
+    - {label: "Au 22", value: 41}
+    - {label: "Sp 23", value: 52}
+    - {label: "Au 23", value: 60}
+    - {label: "Sp 24", value: 71}
+    - {label: "Au 24", value: 85}
+    - {label: "Sp 25", value: 99}
+    - {label: "Au 25", value: 128}

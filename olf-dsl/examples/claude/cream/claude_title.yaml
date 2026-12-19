@@ -1,0 +1,16 @@
+# claude_title
+# Dark title slide. One title (autoscales, max 3 lines), optional eyebrow, subtitle, footer.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_title.yaml
+# Build:  python -m olf_dsl build claude_title.yaml -o claude_title_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_title (cream)'
+pages:
+- template: claude_title
+  params:
+    theme: claude-cream
+    eyebrow: Grade 5 Science - Unit 3
+    title: The Water Cycle
+    subtitle: How water moves between the ocean, the air, and the land
+    footer: Evaporation - Condensation - Precipitation - Collection

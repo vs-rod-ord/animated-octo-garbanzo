@@ -1,0 +1,19 @@
+# claude_image
+# Framed picture (left) with kicker, caption and credit (right). `src` is a PNG/JPEG path relative to
+# this file. image_w x image_h (default 1000 x 620) is the frame: use an image with the SAME aspect
+# ratio (16:10), or it is stretched. Max frame height is 620.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_image.yaml -o claude_image.olf
+dsl: 1
+meta:
+  title: 'Example: claude_image'
+pages:
+- template: claude_image
+  params:
+    eyebrow: Figure 1
+    title: The water cycle at a glance
+    src: assets/water_cycle.png
+    kicker: What to notice
+    caption: Warm sea water rises as vapor, cools into clouds above the mountains, and returns as rain.
+    credit: Illustration for classroom use

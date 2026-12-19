@@ -1,0 +1,20 @@
+# claude_nightfall
+# Dark close: one final statement (max 60 chars) over a ruled band of exactly 3 figures already shown earlier; optional `accent` (0-2) marks one figure; optional contact line.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_nightfall.yaml
+# Build:  python -m olf_dsl build claude_nightfall.yaml -o claude_nightfall_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_nightfall (cream)'
+pages:
+- template: claude_nightfall
+  params:
+    theme: claude-cream
+    eyebrow: Close
+    statement: The pilot is no longer the experiment.
+    accent: 1
+    figures:
+    - {value: '6,500', label: Lessons run}
+    - {value: '-900 to 0', label: Gap to close}
+    - {value: '99.95%', label: Uptime}
+    contact: hello@school.example - 12 Oct 2026

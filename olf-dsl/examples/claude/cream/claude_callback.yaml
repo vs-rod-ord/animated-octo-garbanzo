@@ -1,0 +1,19 @@
+# claude_callback
+# Closing: the opening claim (a real quote of slide 1, <=60 chars) struck through, then the landing line (<=50 chars) set larger. Set `strike: false` if the premise evolved rather than ended.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_callback.yaml
+# Build:  python -m olf_dsl build claude_callback.yaml -o claude_callback_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_callback (cream)'
+pages:
+- template: claude_callback
+  params:
+    theme: claude-cream
+    eyebrow: Closing
+    counter: 18 / 18
+    tag_from: In September
+    claim: Science is something we do on Fridays
+    tag_to: Today
+    landing: Science is how we read the world
+    contact: rivera@school.example

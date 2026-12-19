@@ -1,0 +1,22 @@
+# claude_video_side_reel
+# Video (YouTube widget over a poster frame; drop `url` for the poster alone): 2-3 line title, optional reading, 3-4 chapters (time MM:SS, beat <=28) left; 16:9 player frame right; caption strip below it.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_video_side_reel.yaml
+# Build:  python -m olf_dsl build claude_video_side_reel.yaml -o claude_video_side_reel_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_video_side_reel (cream)'
+pages:
+- template: claude_video_side_reel
+  params:
+    theme: claude-cream
+    eyebrow: Walkthrough
+    counter: 08 / 12
+    title: Field day recap
+    reading: A short film of the three stops, with the key question at each.
+    caption: Field day - 24 Sep 2026
+    url: https://www.youtube.com/watch?v=WnylmTBSlD0
+    chapters:
+    - {time: "0:00", beat: The cliff face}
+    - {time: "1:10", beat: Sampling the soil}
+    - {time: "2:25", beat: Water at the weir}

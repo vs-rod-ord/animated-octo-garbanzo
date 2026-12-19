@@ -1,0 +1,19 @@
+# claude_quiz
+# Multiple choice: one question, 2-5 options lettered A-E.
+# Opt-in: only used because the page names this template.
+# Cream + terracotta version: every page sets `theme: claude-cream`. Gray + ochre version: ../claude_quiz.yaml
+# Build:  python -m olf_dsl build claude_quiz.yaml -o claude_quiz_cream.olf
+dsl: 1
+meta:
+  title: 'Example: claude_quiz (cream)'
+pages:
+- template: claude_quiz
+  params:
+    theme: claude-cream
+    eyebrow: Question 3
+    question: Which process turns water vapor into liquid droplets in a cloud?
+    options:
+    - Evaporation
+    - Condensation
+    - Precipitation
+    - Collection

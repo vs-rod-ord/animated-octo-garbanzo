@@ -1,0 +1,17 @@
+# claude_consortium
+# Gallery: exactly 8 (or 6) marks in a hairline grid; each is a text wordmark (string or {name}) or an image {src, w, h}; one category per wall; optional footnote (<=60).
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_consortium.yaml -o claude_consortium.olf
+dsl: 1
+meta:
+  title: 'Example: claude_consortium'
+pages:
+- template: claude_consortium
+  params:
+    eyebrow: Partners
+    title: Schools piloting the unit
+    footnote: And 14 more schools this term
+    source: Pilot register
+    counter: 11 / 12
+    marks: [Northfield, Eastbank, Riverside, Hillcrest, Lakeside, Oakmont, Westgate, Ridgeway]
