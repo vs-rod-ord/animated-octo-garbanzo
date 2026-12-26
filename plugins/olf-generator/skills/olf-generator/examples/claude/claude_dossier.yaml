@@ -1,0 +1,22 @@
+# claude_dossier
+# Opening: case-file grid of exactly 4 label/value cells, outlined chip, subject-line title (max 2 lines), optional lead.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_dossier.yaml -o claude_dossier.olf
+dsl: 1
+meta:
+  title: 'Example: claude_dossier'
+pages:
+- template: claude_dossier
+  params:
+    eyebrow: File 26-041 - Science dept
+    cells:
+    - {label: Prepared for, value: Curriculum board}
+    - {label: Program, value: Earth systems}
+    - {label: Filed, value: 12 Oct 2026}
+    - {label: Status, value: Final draft}
+    chip: For decision - 30 min
+    title: One unit plan, one request
+    lead: The sequence of lessons, the lab budget, and who is accountable for each.
+    source: Ms. Rivera
+    counter: 01 / 12

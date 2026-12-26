@@ -1,0 +1,32 @@
+# claude_cards
+# Outline cards, 1-6. Each card: label (small caps), value (large), text. 4 cards = 2x2, otherwise up to 3 columns.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_cards.yaml -o claude_cards.olf
+dsl: 1
+meta:
+  title: 'Example: claude_cards'
+pages:
+- template: claude_cards
+  params:
+    eyebrow: '01'
+    title: Four stages, one loop
+    cards:
+    - label: Stage 1
+      value: Evaporation
+      text: Heat from the sun turns liquid water into vapor.
+    - label: Stage 2
+      value: Condensation
+      text: Vapor cools high in the air and forms clouds.
+    - label: Stage 3
+      value: Precipitation
+      text: Water falls as rain, snow, sleet, or hail.
+    - label: Stage 4
+      value: Collection
+      text: Water gathers in oceans, rivers, lakes, and soil.
+    - label: Energy
+      value: The sun
+      text: Sunlight drives the whole cycle.
+    - label: Where
+      value: Everywhere
+      text: The cycle runs over land, sea, and sky.

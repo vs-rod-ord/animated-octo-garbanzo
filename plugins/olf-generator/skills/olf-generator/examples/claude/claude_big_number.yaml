@@ -1,0 +1,15 @@
+# claude_big_number
+# One huge figure (autoscales 240pt down) with a caption (max 2 lines) and an optional context line.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_big_number.yaml -o claude_big_number.olf
+dsl: 1
+meta:
+  title: 'Example: claude_big_number'
+pages:
+- template: claude_big_number
+  params:
+    eyebrow: Did you know
+    value: 71%
+    caption: of Earth's surface is covered by water.
+    context: Only about 3 percent of that water is fresh, and most of it is frozen.

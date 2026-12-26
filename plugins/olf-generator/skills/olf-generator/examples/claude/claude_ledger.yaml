@@ -1,0 +1,24 @@
+# claude_ledger
+# Dark label/text list, 1-6 rows. Also the closing / recap slide.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_ledger.yaml -o claude_ledger.olf
+dsl: 1
+meta:
+  title: 'Example: claude_ledger'
+pages:
+- template: claude_ledger
+  params:
+    eyebrow: Wrap-up
+    title: Remember
+    rows:
+    - label: Evaporation
+      text: Heat turns liquid water into vapor.
+    - label: Condensation
+      text: Vapor cools and forms clouds.
+    - label: Precipitation
+      text: Water falls as rain, snow, or hail.
+    - label: Collection
+      text: Water gathers, and the cycle begins again.
+    - label: Practice
+      text: Draw the cycle from memory and label each arrow.

@@ -1,0 +1,19 @@
+# claude_tally
+# One proportion as a 10x10 waffle (count = percentage, 1-99), big percentage, sentence naming the whole (max 90 chars), optional footnote.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_tally.yaml -o claude_tally.olf
+dsl: 1
+meta:
+  title: 'Example: claude_tally'
+pages:
+- template: claude_tally
+  params:
+    eyebrow: Adoption
+    title: The shared template, one year in
+    reading: Each square is one classroom in a hundred
+    percent: 37
+    sentence: of classrooms in the district use the shared template today.
+    footnote: Counted at the end of term
+    source: District survey
+    counter: 08 / 12

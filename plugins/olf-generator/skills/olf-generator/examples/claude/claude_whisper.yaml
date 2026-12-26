@@ -1,0 +1,14 @@
+# claude_whisper
+# Quietest close: one centred line (max 60 chars, sentence case, one line), a tiny accent square, optional contact and counter. Nothing else.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_whisper.yaml -o claude_whisper.olf
+dsl: 1
+meta:
+  title: 'Example: claude_whisper'
+pages:
+- template: claude_whisper
+  params:
+    counter: 12 / 12
+    statement: Thank you for the hour.
+    contact: hello@school.example - @schoolteam

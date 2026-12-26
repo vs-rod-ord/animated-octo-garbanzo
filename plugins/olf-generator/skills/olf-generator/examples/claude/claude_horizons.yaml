@@ -1,0 +1,30 @@
+# claude_horizons
+# Now / Next / Later roadmap: each column has `range` and 1-3 items (title, optional note); later must not hold more items than now. Ink fades 100/70/45 percent (pre-composited).
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_horizons.yaml -o claude_horizons.olf
+dsl: 1
+meta:
+  title: 'Example: claude_horizons'
+pages:
+- template: claude_horizons
+  params:
+    eyebrow: Roadmap
+    title: Where the platform goes
+    source: Later items are directional
+    counter: 13 / 14
+    now:
+      range: Q3 2026
+      items:
+      - {title: Offline mode, note: Lessons work without a connection.}
+      - {title: Shared templates, note: Teachers publish and reuse layouts.}
+      - {title: Faster export, note: PDF and image export in one click.}
+    next:
+      range: Q4 26 - Q1 27
+      items:
+      - {title: Class analytics, note: Which slides held attention.}
+      - {title: Voice notes, note: Record a short explanation per slide.}
+    later:
+      range: 2027 +
+      items:
+      - {title: District library, note: One catalogue for every school.}

@@ -1,0 +1,29 @@
+# claude_tiers
+# Comparison: exactly 3 tiers (name, price <=8, cadence <=22, exactly 4 feature lines <=26 chars), row-aligned; `recommended` (index) is marked only by the accent bar + accent name.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_tiers.yaml -o claude_tiers.olf
+dsl: 1
+meta:
+  title: 'Example: claude_tiers'
+pages:
+- template: claude_tiers
+  params:
+    eyebrow: Options
+    title: Three ways to run the unit
+    recommended: 1
+    source: Costs per class, per term
+    counter: 10 / 12
+    tiers:
+    - name: Starter
+      price: $0
+      cadence: Free, self-run
+      features: [1 class, 4 lessons, Printed worksheets, Email support]
+    - name: Classroom
+      price: $450
+      cadence: Per class, per term
+      features: [Up to 6 classes, 12 lessons, Shared lab kits, Live coaching]
+    - name: School
+      price: Custom
+      cadence: Annual agreement
+      features: [Whole school, 36 lessons, Kits for every room, On-site training]

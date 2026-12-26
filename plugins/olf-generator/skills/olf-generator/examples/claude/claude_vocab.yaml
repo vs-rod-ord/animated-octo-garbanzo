@@ -1,0 +1,16 @@
+# claude_vocab
+# Vocabulary entry: term (large), pron, definition, example.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_vocab.yaml -o claude_vocab.olf
+dsl: 1
+meta:
+  title: 'Example: claude_vocab'
+pages:
+- template: claude_vocab
+  params:
+    eyebrow: Vocabulary 04
+    term: evaporation
+    pron: noun - eh-VAP-uh-RAY-shun
+    definition: The process in which a liquid changes into a gas, usually because of heat.
+    example: On a hot day, a puddle disappears because of evaporation.

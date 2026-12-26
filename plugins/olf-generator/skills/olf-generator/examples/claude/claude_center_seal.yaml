@@ -1,0 +1,17 @@
+# claude_center_seal
+# Closing: ring seal with optional monogram (<=3 chars), one centred statement, optional coda, contact line.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_center_seal.yaml -o claude_center_seal.olf
+dsl: 1
+meta:
+  title: 'Example: claude_center_seal'
+pages:
+- template: claude_center_seal
+  params:
+    eyebrow: Closing
+    counter: 18 / 18
+    monogram: G5
+    statement: Onward.
+    coda: Unit 4 starts Monday - weather and climate.
+    contact: [rivera@school.example, school.example/unit3]

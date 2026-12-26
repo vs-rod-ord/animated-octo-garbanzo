@@ -1,0 +1,17 @@
+# claude_chapter_gate
+# Section gate: giant faint chapter numeral (right), title + framing line (left), numbered chapter rail (3-6 items, one current).
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_chapter_gate.yaml -o claude_chapter_gate.olf
+dsl: 1
+meta:
+  title: 'Example: claude_chapter_gate'
+pages:
+- template: claude_chapter_gate
+  params:
+    kicker: Part two
+    number: 2
+    title: Deeper, not wider
+    framing: Fewer topics, each taken one level further down.
+    rail: [Inertia, Depth, Execution, Proof]
+    current: 1
