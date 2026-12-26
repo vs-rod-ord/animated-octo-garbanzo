@@ -1,0 +1,23 @@
+# claude_alloy
+# One proportional band, 4-6 segments summing to 100, descending with `Other` last, labels in a row below. `accent` (optional index) marks the subject.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_alloy.yaml -o claude_alloy.olf
+dsl: 1
+meta:
+  title: 'Example: claude_alloy'
+pages:
+- template: claude_alloy
+  params:
+    eyebrow: Composition
+    title: Reading and maths take two thirds of the week
+    reading: Share of weekly lesson time
+    accent: 0
+    source: Timetable audit
+    counter: 14 / 18
+    segments:
+    - {name: Reading, value: 38}
+    - {name: Maths, value: 27}
+    - {name: Science, value: 15}
+    - {name: Arts, value: 12}
+    - {name: Other, value: 8}

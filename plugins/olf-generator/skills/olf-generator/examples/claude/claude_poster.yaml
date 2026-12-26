@@ -1,0 +1,19 @@
+# claude_poster
+# Opening: exactly 4 stacked display rows (<=14 chars each): solid, soft, solid, accent. No lead.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_poster.yaml -o claude_poster.olf
+dsl: 1
+meta:
+  title: 'Example: claude_poster'
+pages:
+- template: claude_poster
+  params:
+    eyebrow: Grade 5 Science
+    counter: 01 / 12
+    rows:
+    - State of the
+    - Water cycle
+    - Unit three
+    - "2026"
+    source: Ms. Rivera

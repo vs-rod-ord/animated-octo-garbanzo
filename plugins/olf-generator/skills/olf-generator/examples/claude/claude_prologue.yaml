@@ -1,0 +1,18 @@
+# claude_prologue
+# Opening: centred epigraph (max 120 chars) + attribution above; left-anchored title and subtitle below.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_prologue.yaml -o claude_prologue.olf
+dsl: 1
+meta:
+  title: 'Example: claude_prologue'
+pages:
+- template: claude_prologue
+  params:
+    eyebrow: Prologue
+    counter: 01 / 12
+    epigraph: The land is a book, and every layer is a page somebody already wrote.
+    attribution: The Earth systems unit letter
+    title: Reading the rocks
+    subtitle: Grade 5 Science - Unit 3
+    source: Ms. Rivera

@@ -1,0 +1,14 @@
+{
+  "name": "olf-tools",
+  "description": "Tools for making myViewBoard .olf whiteboard files with Claude",
+  "owner": {
+    "name": "vs-rod-ord"
+  },
+  "plugins": [
+    {
+      "name": "olf-generator",
+      "source": "./plugins/olf-generator",
+      "description": "Make myViewBoard .olf lesson and whiteboard files from a short description, with 87 page templates"
+    }
+  ]
+}

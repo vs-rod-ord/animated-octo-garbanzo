@@ -1,0 +1,10 @@
+{
+  "name": "olf-generator",
+  "version": "0.1.0",
+  "description": "Make myViewBoard .olf lesson and whiteboard files from a short description. Claude writes a compact YAML spec and a bundled Python engine lays out the text, builds content.json, validates it and zips the .olf.",
+  "author": {
+    "name": "vs-rod-ord"
+  },
+  "homepage": "https://github.com/vs-rod-ord/animated-octo-garbanzo",
+  "keywords": ["myviewboard", "olf", "whiteboard", "slides", "education"]
+}

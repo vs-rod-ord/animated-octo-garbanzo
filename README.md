@@ -15,6 +15,35 @@ The working engine and test harness live in a separate local project. See
 [`_meta/status.md`](_meta/status.md) for what was last verified and what is still
 untested.
 
+## Install as a Claude plugin
+
+This repository is also a Claude plugin marketplace. The `olf-generator` plugin
+adds one skill: Claude writes a short YAML spec and runs the bundled olf-dsl engine
+in its own code sandbox to build the `.olf`. It works in Claude chat (web, desktop,
+mobile), Cowork and Claude Code.
+
+**Claude desktop app, claude.ai and Cowork**
+
+1. Open **Customize > Plugins**.
+2. Choose **Add > Add marketplace** and enter `vs-rod-ord/animated-octo-garbanzo`.
+3. Find **olf-generator** in the list and add it.
+4. Make sure code execution is on under **Settings > Capabilities**.
+5. Ask Claude for a myViewBoard lesson, for example "make a 5-page myViewBoard
+   lesson on the water cycle", or type `/olf-generator`.
+
+To get updates, use **Check for updates** on the marketplace, or turn on
+**Sync automatically**.
+
+**Claude Code**
+
+```
+/plugin install olf-generator --marketplace vs-rod-ord/animated-octo-garbanzo
+```
+
+The plugin's files are in [`plugins/olf-generator/`](plugins/olf-generator/). Its
+engine is a copy of [`olf-dsl/`](olf-dsl/), refreshed with
+`python olf-dsl/tools/sync_plugin.py`.
+
 ## Layout
 
 ```
@@ -29,6 +58,8 @@ starter/        paste-in Python helpers + validator + example build scripts
 _meta/          verification status and live test log
 olf-dsl/        the full YAML engine + designed templates and theme packs
                 (needs Python + pip or an MCP client; see olf-dsl/README.md)
+plugins/        installable Claude plugin (olf-generator skill) — see "Install as a Claude plugin"
+.claude-plugin/ marketplace.json that makes this repo a Claude plugin marketplace
 docs/           the GitHub Pages site, incl. docs/galleries/ (built .olf samples)
 ```
 

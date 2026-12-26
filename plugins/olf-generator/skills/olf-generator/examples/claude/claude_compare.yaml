@@ -1,0 +1,29 @@
+# claude_compare
+# Two columns side by side. left/right each: label (small caps, optional), heading, items (1-6).
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_compare.yaml -o claude_compare.olf
+dsl: 1
+meta:
+  title: 'Example: claude_compare'
+pages:
+- template: claude_compare
+  params:
+    eyebrow: Compare
+    title: Weather and climate
+    left:
+      label: Short term
+      heading: Weather
+      items:
+      - What the air is doing right now in one place.
+      - Changes within minutes, hours, and days.
+      - Measured with thermometers and rain gauges.
+      - Answers the question, should I bring an umbrella?
+    right:
+      label: Long term
+      heading: Climate
+      items:
+      - The average weather of a region over 30 years or more.
+      - Changes slowly, over decades and centuries.
+      - Described with averages and records.
+      - Answers the question, what clothes belong in this place?

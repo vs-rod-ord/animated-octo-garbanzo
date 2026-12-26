@@ -1,0 +1,18 @@
+# claude_half_plate
+# Opening (full height): left half is an image (`src`, needs a `caption` chip) or, without `src`, an atmosphere plate; right half carries kicker, title (<=3 lines) and lead (<=140 chars). Plate runs to y=1080; text stays above y=880.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_half_plate.yaml -o claude_half_plate.olf
+dsl: 1
+meta:
+  title: 'Example: claude_half_plate'
+pages:
+- template: claude_half_plate
+  params:
+    eyebrow: Field notes
+    counter: 01 / 12
+    src: assets/water_cycle.png
+    caption: Water cycle diagram - Grade 5
+    title: Where the rain goes
+    lead: Follow one drop from cloud to river to sea and back again.
+    source: Ms. Rivera - Grade 5

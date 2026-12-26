@@ -1,0 +1,25 @@
+# claude_content
+# Numbered steps on the left, optional code/side panel on the right (`panel` lines starting with # are accent-coloured), optional note.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_content.yaml -o claude_content.olf
+dsl: 1
+meta:
+  title: 'Example: claude_content'
+pages:
+- template: claude_content
+  params:
+    eyebrow: '03'
+    title: Build a water cycle in a bag
+    items:
+    - Draw the sun, clouds, and waves on a zip bag.
+    - Add a quarter cup of water and a drop of blue food coloring.
+    - Seal the bag and tape it to a sunny window.
+    - Check the bag every hour and record what you see.
+    panel:
+    - '# observation log'
+    - time   where is the water?
+    - 9:00   bottom of the bag
+    - 11:00  droplets on the top
+    - 1:00   water running down
+    note: Sunlight speeds up evaporation, so use a south-facing window.

@@ -1,0 +1,19 @@
+# claude_masthead
+# Opening: newspaper nameplate (one-line title), thick-thin rules, exactly 3 meta items, ghost drop-cap, lead bottom-right.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_masthead.yaml -o claude_masthead.olf
+dsl: 1
+meta:
+  title: 'Example: claude_masthead'
+pages:
+- template: claude_masthead
+  params:
+    title: The Science Gazette
+    meta:
+    - Unit 3
+    - Earth systems edition
+    - 12 Oct 2026
+    lead: This week we read the land like a newspaper reads a city - layer by layer, headline first, with the evidence on the page.
+    source: Ms. Rivera - Grade 5
+    counter: 01 / 12

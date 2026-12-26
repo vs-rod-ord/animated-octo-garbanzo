@@ -1,0 +1,142 @@
+# Test deck: 10 claude_* layout templates, topic = weather and seasons in the US
+dsl: 1
+meta:
+  title: Weather and Seasons in the US
+pages:
+- template: claude_title
+  params:
+    eyebrow: Grade 4 Science - Earth and Weather
+    title: Weather and Seasons in the US
+    subtitle: Why the US gets four seasons, and why the weather is so different from coast to coast
+    footer: Seasons - Weather vs climate - Regions - Water cycle
+
+- template: claude_agenda
+  params:
+    eyebrow: Today
+    title: What we will learn
+    items:
+    - title: The four seasons
+      text: What each season looks like across the US
+      page: 3
+    - title: Weather and climate
+      text: Two words that sound alike but mean different things
+      page: 5
+    - title: Weather across the US
+      text: How each region's weather is different
+      page: 7
+    - title: Check your understanding
+      text: One quick question to finish
+      page: 10
+
+- template: claude_cards
+  params:
+    eyebrow: '01'
+    title: Four seasons, one year
+    cards:
+    - label: Mar - May
+      value: Spring
+      text: Days get longer, snow melts, and thunderstorms become more common.
+    - label: Jun - Aug
+      value: Summer
+      text: The longest days and the hottest weather. Hurricane season begins.
+    - label: Sep - Nov
+      value: Fall
+      text: Days get shorter, air cools, and leaves change color in many states.
+    - label: Dec - Feb
+      value: Winter
+      text: The shortest days. Snow and ice are common in the North.
+
+- template: claude_timeline
+  params:
+    eyebrow: '02'
+    title: When the seasons begin
+    current: 1
+    events:
+    - label: Mar 20
+      title: Spring equinox
+      text: Day and night are about the same length.
+    - label: Jun 21
+      title: Summer solstice
+      text: The longest day of the year in the US.
+    - label: Sep 22
+      title: Fall equinox
+      text: Day and night are equal again.
+    - label: Dec 21
+      title: Winter solstice
+      text: The shortest day of the year in the US.
+
+- template: claude_compare
+  params:
+    eyebrow: '03'
+    title: Weather and climate
+    left:
+      label: Short term
+      heading: Weather
+      items:
+      - What the air is doing right now in one place.
+      - Can change in minutes, hours, or days.
+      - Example, it is raining in Seattle today.
+    right:
+      label: Long term
+      heading: Climate
+      items:
+      - The usual weather of a place over 30 years or more.
+      - Changes slowly, over many years.
+      - Example, Seattle has rainy winters.
+
+- template: claude_skyline
+  params:
+    eyebrow: '04'
+    title: A year of temperatures in Chicago
+    reading: Average temperature in degrees F, every other month
+    source: NOAA 1981-2010 normals, O'Hare Airport, rounded
+    accent: 3
+    items:
+    - {label: Jan, value: 24}
+    - {label: Mar, value: 38}
+    - {label: May, value: 59}
+    - {label: Jul, value: 74}
+    - {label: Sep, value: 65}
+    - {label: Nov, value: 40}
+
+- template: claude_table
+  params:
+    eyebrow: '05'
+    title: Weather across the US
+    headers: [Region, Winter, Summer, Watch out for]
+    widths: [24, 22, 22, 32]
+    rows:
+    - [Northeast, cold and snowy, warm and humid, "nor'easter storms"]
+    - [Southeast, mild, hot and humid, hurricanes]
+    - [Midwest, cold and snowy, hot, tornadoes and blizzards]
+    - [Southwest, mild and dry, very hot and dry, heat and dust storms]
+    - [Pacific Northwest, cool and rainy, mild and dry, long rainy spells]
+
+- template: claude_circuit
+  params:
+    eyebrow: '06'
+    title: The water cycle makes weather
+    source: Grade 4 Science
+    stations:
+    - {title: Evaporate, note: The sun warms lakes and oceans}
+    - {title: Condense, note: Water vapor cools into clouds}
+    - {title: Precipitate, note: Rain, snow, sleet, or hail falls}
+    - {title: Collect, note: Water flows to rivers and the sea}
+
+- template: claude_vocab
+  params:
+    eyebrow: Vocabulary
+    term: humidity
+    pron: noun - hyoo-MID-ih-tee
+    definition: The amount of water vapor in the air. High humidity makes hot days feel even hotter.
+    example: Summer in Florida feels sticky because the humidity is high.
+
+- template: claude_quiz
+  params:
+    eyebrow: Check your understanding
+    question: Which sentence describes climate, not weather?
+    options:
+    - It is snowing in Denver right now.
+    - A thunderstorm will hit Dallas this afternoon.
+    - Phoenix is usually hot and dry in summer.
+    - It was windy in Chicago yesterday.

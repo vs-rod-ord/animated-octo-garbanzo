@@ -1,0 +1,20 @@
+# claude_brief
+# Reading slide: lead sentence (max 90 chars), ONE paragraph of 350-550 characters, 0-3 mono margin notes carrying figures.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_brief.yaml -o claude_brief.olf
+dsl: 1
+meta:
+  title: 'Example: claude_brief'
+pages:
+- template: claude_brief
+  params:
+    eyebrow: Argument
+    lead: The slides were never the hard part.
+    paragraph: Most teachers can already write a good lesson. What slows them down is the layout work around it - aligning boxes, matching fonts, rebuilding the same structure every week. Because the structure repeats, it can be captured once as a template, and therefore the time goes back to the lesson itself, unless the template is so rigid that nobody wants to use it.
+    notes:
+    - 3 hrs per week spent on layout
+    - 41 teachers surveyed, spring term
+    - 70% reuse a template once it exists
+    source: Teacher survey
+    counter: 05 / 12

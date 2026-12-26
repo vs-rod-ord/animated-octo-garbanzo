@@ -1,0 +1,27 @@
+# claude_constellation
+# Labelled scatter: 6-10 points, two named measurable axes, rails span the data (say so in `reading`), one accent point.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_constellation.yaml -o claude_constellation.olf
+dsl: 1
+meta:
+  title: 'Example: claude_constellation'
+pages:
+- template: claude_constellation
+  params:
+    eyebrow: Position
+    title: Hillcrest does more with less
+    reading: Rails span the data, not zero
+    x_name: Hours of tutoring per week
+    y_name: Mean score
+    accent: 4
+    source: District assessments
+    counter: 17 / 18
+    points:
+    - {name: Northfield, x: 5.0, y: 71}
+    - {name: Eastbank, x: 6.5, y: 66}
+    - {name: Riverside, x: 8.0, y: 73}
+    - {name: Lakeside, x: 4.0, y: 64}
+    - {name: Hillcrest, x: 2.5, y: 77}
+    - {name: Oakmont, x: 7.0, y: 68}
+    - {name: Westgate, x: 3.5, y: 62}

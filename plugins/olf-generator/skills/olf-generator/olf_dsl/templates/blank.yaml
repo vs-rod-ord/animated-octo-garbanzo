@@ -1,0 +1,7 @@
+description: Empty page with a background color
+params:
+  background: {default: "#FFFFFF"}
+  theme: {default: light}
+page:
+  background: "{{background}}"
+  elements: []

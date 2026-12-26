@@ -1,0 +1,18 @@
+# claude_spine
+# Series opening: tinted spine column with a ROTATED, tracked series label (max 24 chars), monogram and date; title, kicker and lead on the right. Rotation and tracking are Windows-confirmed; Android untested.
+# Opt-in: only used because the page names this template.
+# Colours: add `theme: claude-cream` under params (default theme: claude-gray).
+# Build:  python -m olf_dsl build claude_spine.yaml -o claude_spine.olf
+dsl: 1
+meta:
+  title: 'Example: claude_spine'
+pages:
+- template: claude_spine
+  params:
+    kicker: Science - Unit 4
+    label: Science Review - Vol 04
+    monogram: OS
+    date: 12 Oct 2026
+    title: The Water Cycle
+    lead: How water moves between oceans, air and land, and why it matters for weather.
+    counter: 01 / 12
