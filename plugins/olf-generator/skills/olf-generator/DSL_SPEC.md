@@ -287,6 +287,79 @@ YouTube link (`watch?v=`, `youtu.be/`, `embed/`, `shorts/`); `width`/`height` ar
 `YouTube_Widget_Test.olf` and both galleries; the app's thumbnails show the live YouTube player
 (poster, play button, channel strip) and every field survived the save verbatim. Android untested. The `claude_video_*` templates use it over their poster frame when `url` is given.
 
+### 4.6c `flashcard` (flip card)
+
+```yaml
+- flashcard: {title: Chinese, question: 書, answer: English, explanation: Book, at: [260, 280]}
+- flashcard: {question: 'Capital of France?', answer: Paris, width: 500, height: 260, at: center}
+```
+
+Emits the app's native flip card (`flashcard`, `category: Tool_FLASH_CARD`). Required: `question`,
+`answer`. Optional: `title` (-> `question-title`, the front label), `explanation` (back-side text),
+`width`/`height` (default 400x200), `at` (anchor, `[x, y]`, or omitted = flow). Field names map 1:1
+to the proven `Traditional_Chinese_Flashcards_5_v2.olf`. **Position is written only into the matrix
+translation slot** (`1,0,x,0,1,y,0,0,1`); no `x`/`y` keys (myViewBoard ignores them, which stacks cards
+at the origin) and no `additional` entry. Images (`question-image`/`answer-image`) are left blank, and
+`animate`/`link` are not supported on flashcards. One flashcard per element: loop in YAML or
+generate the list for grids (see `examples/flashcards.yaml`). **Status: confirmed in myViewBoard on
+Windows (2026-12-27): all four cards in `examples/flashcards.olf` place correctly and flip.**
+
+### 4.6d `html_embed` (page-level HTML activity layer) and `web_widget`
+
+```yaml
+- elements: []
+  html_embed: {file: my_activity.html}                      # self-contained .html next to the spec
+- elements: [...]
+  html_embed: {html: "<!DOCTYPE html>...", at: [200, 150], width: 900, height: 500}
+- elements:
+    - web_widget: {url: "https://example.com", at: [160, 90], width: 1600, height: 900}
+```
+
+**`html_embed` is a PAGE key, not an element** (sibling of `elements`/`background`), because the format
+puts it in `page.activity-layer.html-activity`, not in `elements`. At most one per page. Exactly one of
+`html` (inline string) or `file` (path, relative to the spec). Optional: `at` ([x, y], default centred),
+`width`/`height` (default 1280x720), `category` (`game` default / `phet` / `quiz`), `poster` (PNG path ->
+`thumbnails/<id>.png`). The HTML is written to `html-activities/<uuid>/index.html` in the ZIP and MUST be
+self-contained (all JS/CSS inline, no external assets). Decisions: default `Activity_HTML_GAME` because `Activity_HTML_QUIZ` shows
+an "Start Question(s)" button and needs a valid `manifest.json` (use the `quiz` page key, 4.6e, for that); `fallback-element-id`
+and the upgrade-prompt text are **not** written (page-level keys are lost on re-save if unrecognised, so
+nothing else should depend on them); `locale`/`load-behavior`/`sandbox`/`is-locked` are not written.
+Behaviour: a layer between background and elements (not selectable/movable); state is never saved.
+Beta feature. **Status: confirmed on Windows (2026-12-27): `examples/HTML_Embed_Test.olf`
+opens, the embedded page responds to mouse clicks, and `web_widget` shows its URL. Save-and-reopen and Android
+are untested.**
+
+`web_widget` is the other, simpler mechanism: a remote URL in an embedded browser (`widget-player`,
+`Tool_WEB_WIDGET`, `is-sandbox: true`, identity matrix, same shape as `video`). It IS a normal element
+(selectable/movable) and needs network at view time. Required: `url` (http/https), `width`, `height`.
+Keep it distinct from `html_embed` (offline, packaged in the file).
+
+### 4.6e `quiz` (page-level interactive pop quiz)
+
+```yaml
+- elements: []
+  quiz:
+    title: Pop Quiz
+    at: [160, 90]; width: 1600; height: 900   # optional, default centred 1280x720
+    shuffle: false          # -> html-activity.config.shuffle (also shuffles in the HTML)
+    time_limit: 0           # minutes, 0 = none -> config.time-limit
+    theme: light            # light | dark
+    questions:
+      - {q: "Capital of France?", options: [London, Paris, Berlin], answer: Paris, explanation: "..."}
+      - {q: "Red Planet?", options: [Venus, Mars], answer: B}        # option text, letter, or 1-based number
+      - {q: "The Sun is a star.", answer: true}                       # bool answer => TRUE_FALSE
+      - {q: "H2O = hydrogen and ...?", answer: [oxygen]}              # no options => SHORT_ANSWER (case-insensitive, list = accepted)
+```
+
+A PAGE key like `html_embed` (do not combine them; one activity layer per page). Writes
+`html-activity` with category `Activity_HTML_QUIZ`, a generated self-contained `index.html` (one question at a
+time, instant right/wrong feedback, explanation, score screen), `html-activities/<id>/manifest.json`
+(`{title, quizzes[]}` with SINGLE_SELECT / TRUE_FALSE / SHORT_ANSWER, option_type ALPHABET) and
+`html-activity.config {total-items, shuffle, time-limit}`. No fallback-element-id / upgrade prompt.
+Type is inferred (options -> single, bool answer -> true_false, else short) or set via `type`. Code: `olf_dsl/quiz.py`.
+**Status: confirmed on Windows (2026-12-27): `examples/Quiz_Test.olf` works, including the "Start Question(s)"
+button. Save-and-reopen and Android are untested.**
+
 ### 4.7 `table`
 
 ```yaml

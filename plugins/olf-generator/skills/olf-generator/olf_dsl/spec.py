@@ -33,7 +33,10 @@ _KEYS = {
     "meta":    {"title"},
     "defaults": {"font", "color"},
     "tpl_page": {"template", "params"},
-    "el_page": {"elements", "background"},
+    "el_page": {"elements", "background", "html_embed", "quiz"},
+    "html_embed": {"html", "file", "at", "width", "height", "category",
+                   "poster"},
+    "web_widget": {"url", "at", "width", "height"},
     "text":    {"content", "role", "size", "font", "bold", "color", "align",
                 "at", "width", "rotate", "tracking", "font_android", "subscript"} | _ATTRS,
     "bullets": {"items", "bullet", "size", "font", "color", "bullet_color",
@@ -49,12 +52,14 @@ _KEYS = {
     "curve":   {"from", "via", "to", "arrow", "color", "width"} | _ATTRS,
     "image":   {"src", "at", "width", "height"} | _ATTRS,
     "video":   {"url", "at", "width", "height"} | _ATTRS,
+    "flashcard": {"question", "answer", "title", "explanation", "at", "width",
+                  "height"},
     "raw":     {"element", "additional"} | _ATTRS,
     "path":    {"d", "sector", "area", "fill", "fill_opacity", "stroke",
                 "stroke_width", "stroke_opacity"} | _ATTRS,
 }
 ELEMENT_TYPES = ("text", "bullets", "shape", "table", "line", "curve",
-                 "image", "raw", "path", "video")
+                 "image", "raw", "path", "video", "flashcard", "web_widget")
 
 ANIM_TYPES = ("fade-in", "fade-out")
 #: A STRING enum, not the float the official spec claims. See _check_animate.
@@ -234,6 +239,36 @@ def _check_table(body, where, errors):
                 covered[key] = i
 
 
+HTML_CATEGORIES = {"game": "Activity_HTML_GAME", "quiz": "Activity_HTML_QUIZ",
+                   "phet": "Activity_HTML_PHET"}
+
+
+def _check_html_embed(body, where, errors):
+    """Page-level HTML activity layer (page.activity-layer.html-activity)."""
+    if not isinstance(body, dict):
+        errors.append(f"{where}: must be a mapping")
+        return
+    _check_keys(body, "html_embed", where, errors)
+    has_html, has_file = bool(body.get("html")), bool(body.get("file"))
+    if has_html == has_file:
+        errors.append(f"{where}: give exactly one of 'html' (inline string) "
+                      f"or 'file' (path to a self-contained .html)")
+    if body.get("category", "game") not in HTML_CATEGORIES:
+        errors.append(f"{where}: category must be one of "
+                      f"{sorted(HTML_CATEGORIES)} (default game; 'quiz' shows "
+                      f"an Android 'Start Question(s)' button)")
+    for k in ("width", "height"):
+        v = body.get(k)
+        if v is not None and (isinstance(v, bool)
+                              or not isinstance(v, (int, float)) or v <= 0):
+            errors.append(f"{where}: '{k}' must be a positive number")
+    at = body.get("at")
+    if at is not None and not (isinstance(at, (list, tuple)) and len(at) == 2
+                               and all(isinstance(v, (int, float))
+                                       for v in at)):
+        errors.append(f"{where}: 'at' must be [x, y]")
+
+
 def _validate_element(el, where, errors):
     if not isinstance(el, dict) or len(el) != 1:
         errors.append(f"{where}: each element must be a single-key mapping "
@@ -333,6 +368,31 @@ def _validate_element(el, where, errors):
         _check_color(body.get("fill"), where, errors)
         _check_color(body.get("stroke"), where, errors)
         _check_color(body.get("label_color"), where, errors)
+        _check_at(body.get("at"), where, errors)
+
+    elif etype == "flashcard":
+        for k in ("question", "answer"):
+            if not isinstance(body.get(k), (str, int, float)) or not str(body[k]).strip():
+                errors.append(f"{where}: flashcard needs a non-empty '{k}'")
+        for k in ("title", "explanation"):
+            if body.get(k) is not None and not isinstance(body[k], (str, int, float)):
+                errors.append(f"{where}: flashcard '{k}' must be text")
+        for k in ("width", "height"):
+            v = body.get(k)
+            if v is not None and (isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0):
+                errors.append(f"{where}: flashcard '{k}' must be a positive number")
+        _check_at(body.get("at"), where, errors)
+
+    elif etype == "web_widget":
+        url = str(body.get("url", ""))
+        if not url.startswith(("https://", "http://")):
+            errors.append(f"{where}: web_widget 'url' must be an http(s) URL")
+        for k in ("width", "height"):
+            try:
+                if float(body.get(k)) <= 0:
+                    raise ValueError
+            except (TypeError, ValueError):
+                errors.append(f"{where}: web_widget needs a positive '{k}'")
         _check_at(body.get("at"), where, errors)
 
     elif etype == "video":
@@ -499,6 +559,15 @@ def load_spec(text):
         elif "elements" in page:
             _check_keys(page, "el_page", where, errors)
             _check_color(page.get("background"), f"{where} background", errors)
+            if page.get("html_embed") is not None:
+                _check_html_embed(page["html_embed"], f"{where} html_embed",
+                                  errors)
+            if page.get("quiz") is not None:
+                from . import quiz as _quiz
+                if page.get("html_embed") is not None:
+                    errors.append(f"{where}: 'quiz' and 'html_embed' both use "
+                                  f"the page's one activity layer; pick one")
+                _quiz.check(page["quiz"], f"{where} quiz", errors)
             els = page.get("elements")
             if not isinstance(els, list):
                 errors.append(f"{where}: 'elements' must be a list")

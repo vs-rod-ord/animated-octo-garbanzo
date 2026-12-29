@@ -27,7 +27,8 @@ Workflow:
       named anchors or auto-flow — avoid hand-picked coordinates unless the
       layout demands them;
    c. a raw: content.json element only for element types the DSL doesn't
-      cover (flashcard, poll, AI-pen).
+      cover (poll, AI-pen). Flip cards, quizzes and HTML embeds have their
+      own keys: `flashcard`, page-level `quiz`, page-level `html_embed`.
 3. Never specify text heights and never estimate how text wraps — the
    server computes both from real font metrics. Only Segoe UI, Calibri,
    Times New Roman, and Georgia are supported fonts.

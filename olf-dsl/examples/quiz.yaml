@@ -1,0 +1,28 @@
+# Quiz-only test: one idea per file. One page = one quiz activity layer
+# (category Activity_HTML_QUIZ + manifest.json + config).
+dsl: 1
+meta: {title: Quiz test}
+pages:
+  - elements: []
+    background: "#FFFFFF"
+    quiz:
+      title: Pop Quiz - Earth and Space
+      at: [160, 90]
+      width: 1600
+      height: 900
+      time_limit: 0
+      shuffle: false
+      questions:
+        - q: What is the capital of France?
+          options: [London, Paris, Berlin, Madrid]
+          answer: Paris
+          explanation: Paris has been the capital of France for centuries.
+        - q: Which planet is known as the Red Planet?
+          options: [Venus, Mars, Jupiter]
+          answer: B
+        - q: The Sun is a star.
+          answer: true
+          explanation: It is the star at the centre of our solar system.
+        - q: Water is made of hydrogen and what other element?
+          answer: [oxygen]
+          explanation: H2O is two hydrogen atoms and one oxygen atom.
