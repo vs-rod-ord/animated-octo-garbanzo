@@ -1,0 +1,25 @@
+# HTML embed test: every page is ONLY an HTML embed (no other elements).
+#   page 1: html_embed from a file, default category (game), centred 1280x720
+#   page 2: html_embed from inline html, custom at/width/height, light background
+#   page 3: web_widget (remote URL, Tool_WEB_WIDGET) - separate mechanism, needs network
+dsl: 1
+meta: {title: HTML embed test}
+pages:
+  - elements: []
+    html_embed: {file: html_embed/counter.html}
+  - elements: []
+    background: "#FFF7E6"
+    html_embed:
+      at: [200, 150]
+      width: 900
+      height: 500
+      html: |
+        <!DOCTYPE html><html><head><meta charset="utf-8"><style>
+        html,body{margin:0;height:100%;display:flex;align-items:center;justify-content:center;font-family:system-ui,sans-serif;background:#ecfeff}
+        button{font-size:28px;padding:16px 32px;border:0;border-radius:12px;background:#0891b2;color:#fff}
+        h2{margin:0 0 20px;text-align:center}</style></head><body><div>
+        <h2>Page 2: inline HTML, at [200,150], 900x500</h2>
+        <div style="text-align:center"><button onclick="this.textContent='Clicked at '+new Date().toLocaleTimeString()">Click me</button></div>
+        </div></body></html>
+  - elements:
+      - web_widget: {url: "https://en.wikipedia.org/wiki/Main_Page", at: [160, 90], width: 1600, height: 900}

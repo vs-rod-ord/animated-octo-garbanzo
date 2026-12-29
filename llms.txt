@@ -103,6 +103,8 @@ request, then a worked example.
   `claude_*` layout with its parameters and a ready YAML example
 - [olf-dsl/DSL_SPEC.md](olf-dsl/DSL_SPEC.md) — the engine's YAML language
 - [olf-dsl/GALLERIES.md](olf-dsl/GALLERIES.md) — ready-built `.olf` samples
+- Interactive elements in the engine (DSL_SPEC.md 4.6c to 4.6e): `flashcard` (flip card),
+  `html_embed` page key + `web_widget` element, `quiz` page key; examples in `olf-dsl/examples/`
 
 ## Meta
 

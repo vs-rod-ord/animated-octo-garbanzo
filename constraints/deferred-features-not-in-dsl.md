@@ -10,6 +10,9 @@ metadata:
 
 # Features documented but not in DSL v1
 
+> Update: the full engine in [`olf-dsl/`](../olf-dsl/README.md) now builds `flashcard` natively
+> (DSL_SPEC.md section 4.6c). The notes below still apply to the stdlib starter kit and to `poll`.
+
 The DSL (v1) has no semantic element for these — do not claim it can generate
 them directly. They are only reachable via `raw:`
 (see [`elements/raw-passthrough.md`](../elements/raw-passthrough.md) and

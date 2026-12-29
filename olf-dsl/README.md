@@ -111,6 +111,19 @@ Skins only affect the layouts that have skin hooks.
 Not published yet: the theme packs and the Orbit, Cartesian and Raw Grid
 families (still being refined).
 
+## Interactive elements
+
+Beyond the layouts, the engine builds three interactive pieces (details in
+[DSL_SPEC.md](DSL_SPEC.md) sections 4.6c to 4.6e, confirmed on Windows myViewBoard):
+
+| Key | What it is | Example |
+|---|---|---|
+| `flashcard` (element) | Flip card: question on the front, answer on the back | [flashcards.yaml](examples/flashcards.yaml) |
+| `quiz` (page key) | Interactive pop quiz (single choice, true/false, short answer) | [quiz.yaml](examples/quiz.yaml) |
+| `html_embed` (page key) and `web_widget` (element) | A self-contained HTML activity, or a remote URL in an embedded browser | [html_embed.yaml](examples/html_embed.yaml) |
+
+Save-and-reopen and Android are not tested yet for the `html_embed` and `quiz` pages.
+
 ## Things to know
 
 - **Fonts on Windows.** Fonts such as Oswald, Inter and Nunito (via `font:`)

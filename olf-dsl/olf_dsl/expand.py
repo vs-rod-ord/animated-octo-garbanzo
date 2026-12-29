@@ -28,6 +28,7 @@ All the empirical layout facts live here:
 - bullet gap 35 between shape right edge and text left edge
 - shape labels centered via core.badge_y
 """
+import json
 import mimetypes
 import os
 import re
@@ -588,6 +589,101 @@ def _expand_video(body, ctx, flow, where, elements, additional):
         "matrix": "1,0,0,0,1,0,0,0,1"}})
 
 
+def _expand_web_widget(body, ctx, flow, where, elements, additional):
+    """Remote URL in an embedded browser (`widget-player`, Tool_WEB_WIDGET).
+    Selectable/movable like any element; needs network at view time. Distinct
+    from `html_embed` (offline, packaged in the ZIP)."""
+    w, h = float(body["width"]), float(body["height"])
+    x, y, _ = _resolve_xy(body.get("at"), w, h, flow)
+    _warn_bounds(ctx, where, x, y, w, h)
+    elements.append({"widget-player": {
+        "id": core.uid(), "category": "Tool_WEB_WIDGET",
+        "source": str(body["url"]),
+        "x": float(x), "y": float(y), "width": w, "height": h,
+        "min-width": 285.0, "min-height": 160.0, "is-sandbox": True,
+        "matrix": "1,0,0,0,1,0,0,0,1"}})
+
+
+def _apply_html_embed(page, body, ctx, page_no):
+    """Page-level `html_embed` -> page.activity-layer.html-activity plus
+    html-activities/<uuid>/index.html in the ZIP. One per page. Deliberately
+    writes NO fallback-element-id / upgrade prompt and no locale/sandbox/etc."""
+    from .spec import HTML_CATEGORIES
+    where = f"page {page_no} html_embed"
+    if body.get("file"):
+        path = body["file"]
+        path = path if os.path.isabs(path) else os.path.join(ctx.spec_dir, path)
+        if not os.path.isfile(path):
+            raise FileNotFoundError(f"{where}: html file not found: {path}")
+        with open(path, "rb") as f:
+            data = f.read()
+    else:
+        data = str(body["html"]).encode("utf-8")
+    w = float(body.get("width", 1280))
+    h = float(body.get("height", 720))
+    x, y, _ = _resolve_xy(body.get("at"), w, h, _Flow()) if body.get("at") \
+        else ((1920 - w) / 2, (1080 - h) / 2, None)
+    _warn_bounds(ctx, where, x, y, w, h)
+    aid = core.uid()
+    src = f"html-activities/{aid}/index.html"
+    ctx.extra_files[src] = data
+    act = {"id": aid, "x": float(x), "y": float(y), "width": w, "height": h,
+           "matrix": "1,0,0,0,1,0,0,0,1",
+           "category": HTML_CATEGORIES[body.get("category", "game")],
+           "source": src}
+    if body.get("poster"):
+        ppath = body["poster"]
+        ppath = ppath if os.path.isabs(ppath) else os.path.join(ctx.spec_dir, ppath)
+        if not os.path.isfile(ppath):
+            raise FileNotFoundError(f"{where}: poster file not found: {ppath}")
+        with open(ppath, "rb") as f:
+            ctx.extra_files[f"thumbnails/{aid}.png"] = f.read()
+        act["poster"] = f"thumbnails/{aid}.png"
+    page["page"]["activity-layer"] = {"html-activity": act}
+
+
+def _apply_quiz(page, body, ctx, page_no):
+    """Page-level `quiz` -> html_embed (category quiz) with a generated
+    self-contained index.html, plus html-activities/<id>/manifest.json and
+    html-activity.config so Android's 'Start Question(s)' works."""
+    from . import quiz
+    qs = quiz.normalize(body)
+    emb = {"html": quiz.html(body, qs), "category": "quiz"}
+    for k in ("at", "width", "height", "poster"):
+        if body.get(k) is not None:
+            emb[k] = body[k]
+    _apply_html_embed(page, emb, ctx, page_no)
+    act = page["page"]["activity-layer"]["html-activity"]
+    ctx.extra_files[f"html-activities/{act['id']}/manifest.json"] = json.dumps(
+        quiz.manifest(body, qs), ensure_ascii=False, indent=1).encode("utf-8")
+    act["config"] = quiz.config(body, qs)
+
+
+def _expand_flashcard(body, ctx, flow, where, elements, additional):
+    """Native flip card (`flashcard`, category Tool_FLASH_CARD). Position lives
+    ONLY in the matrix translation slot: x/y keys are ignored by myViewBoard, so
+    none are written. No `additional` entry (as in app-saved files).
+    Field mapping: title -> question-title, question -> question,
+    answer -> answer, explanation -> explanation (as in the proven
+    Traditional_Chinese_Flashcards_5_v2.olf)."""
+    w = float(body.get("width", 400))
+    h = float(body.get("height", 200))
+    x, y, _ = _resolve_xy(body.get("at"), w, h, flow)
+    _warn_bounds(ctx, where, x, y, w, h)
+    def num(v):
+        return str(int(v)) if float(v) == int(v) else str(v)
+    elements.append({"flashcard": {
+        "id": core.uid(), "category": "Tool_FLASH_CARD",
+        "question-title": str(body.get("title", "")),
+        "question": str(body["question"]),
+        "answer": str(body["answer"]),
+        "explanation": str(body.get("explanation", "")),
+        "question-image": "", "question-image-display-mode": "fit",
+        "answer-image": "", "answer-image-display-mode": "fit",
+        "width": w, "height": h,
+        "matrix": f"1,0,{num(x)},0,1,{num(y)},0,0,1"}})
+
+
 def _expand_path(body, ctx, flow, where, elements, additional):
     from . import paths
     if body.get("d") is not None:
@@ -623,13 +719,15 @@ _EXPANDERS = {
     "curve": _expand_curve,
     "image": _expand_image,
     "video": _expand_video,
+    "flashcard": _expand_flashcard,
+    "web_widget": _expand_web_widget,
     "raw": _expand_raw,
 }
 
 #: `animate:` and `link:` attach to a single element id, so they are only
 #: meaningful where the expander produces one obvious primary element. `bullets`
 #: expands to a shape plus a textarea per item, with no single thing to target.
-_NO_ATTRS = {"bullets", "video"}
+_NO_ATTRS = {"bullets", "video", "flashcard", "web_widget"}
 
 
 def expand_page(page_spec, ctx, page_no):
@@ -653,7 +751,12 @@ def expand_page(page_spec, ctx, page_no):
         ctx.warnings.append(
             f"page {page_no}: flowed content ends at y={round(flow.y - core.GUTTER)}, "
             f"past the content region ({CONTENT_Y1})")
-    return core.make_page(elements, bg=page_spec.get("background", "#FFFFFF")), additional
+    page = core.make_page(elements, bg=page_spec.get("background", "#FFFFFF"))
+    if page_spec.get("html_embed"):
+        _apply_html_embed(page, page_spec["html_embed"], ctx, page_no)
+    if page_spec.get("quiz"):
+        _apply_quiz(page, page_spec["quiz"], ctx, page_no)
+    return page, additional
 
 
 def _bbox(kind, obj):

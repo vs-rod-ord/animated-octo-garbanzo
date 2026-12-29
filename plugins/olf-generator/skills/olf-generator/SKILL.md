@@ -41,7 +41,10 @@ Write `dsl: 1` and one entry per page under `pages:`. Prefer, in order:
 2. A basic template (`title_slide`, `bullet_list`, `two_column`, `section_marker`, `blank`).
 3. Semantic elements (`text`, `bullets`, `shape`, `line`, `curve`, `image`) with named anchors or
    auto-flow. Avoid hand-picked coordinates unless the layout needs them.
-4. A `raw:` content.json element only for types the DSL doesn't cover (flashcard, poll, AI pen).
+4. Interactive pieces: `flashcard` (flip card element), `quiz` (page key: interactive pop quiz),
+   `html_embed` (page key: self-contained HTML activity) and `web_widget` (element: remote URL).
+   See DSL_SPEC.md 4.6c to 4.6e.
+5. A `raw:` content.json element only for types the DSL doesn't cover (poll, AI pen).
 
 Rules:
 - Never give text heights and never estimate how text wraps. The engine measures both.

@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HTML embed test - counter</title>
+<style>
+html,body{margin:0;height:100%;font-family:system-ui,sans-serif;background:#0f172a;color:#e2e8f0;display:flex;align-items:center;justify-content:center}
+.card{text-align:center;padding:28px 44px;border-radius:18px;background:#1e293b}
+h1{margin:0 0 8px;font-size:32px} p{margin:0 0 18px;color:#94a3b8}
+#n{font-size:96px;font-weight:700;line-height:1;margin:8px 0 20px}
+button{font-size:22px;padding:12px 28px;margin:0 6px;border:0;border-radius:12px;background:#6366f1;color:#fff;cursor:pointer}
+</style></head><body><div class="card">
+<h1>Page 1: Activity_HTML_GAME</h1><p>Inline HTML from the DSL. Tap the buttons.</p>
+<div id="n">0</div><button id="u">+1</button><button id="d">-1</button>
+</div><script>
+var n=0,el=document.getElementById('n');
+document.getElementById('u').onclick=function(){el.textContent=++n};
+document.getElementById('d').onclick=function(){el.textContent=--n};
+</script></body></html>

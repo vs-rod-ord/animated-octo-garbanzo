@@ -1,0 +1,7 @@
+dsl: 1
+pages:
+  - elements:
+      - flashcard: {title: Chinese, question: 書, answer: English, explanation: Book, at: [260, 280]}
+      - flashcard: {title: Chinese, question: 貓, answer: English, explanation: Cat, at: [760, 280]}
+      - flashcard: {title: Chinese, question: 桌子, answer: English, explanation: Table, at: [1260, 280]}
+      - flashcard: {question: 'Capital of France?', answer: Paris, explanation: 'Largest city in France.', width: 500, height: 260, at: [260, 600]}

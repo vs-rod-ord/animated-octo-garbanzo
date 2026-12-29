@@ -71,7 +71,13 @@ outside the DSL: read [`elements/ai-pen.md`](elements/ai-pen.md),
 [`constraints/ai-pen-path-rules.md`](constraints/ai-pen-path-rules.md), and build with
 `starter/olf_starter_svg.py`.
 
-**Not yet supported by the DSL** — `flashcard`, `poll`,
+**Interactive elements (full engine only):** the Python engine in
+[`olf-dsl/`](olf-dsl/README.md) builds `flashcard` (flip card), a page-level `html_embed`
+(self-contained HTML activity) with the `web_widget` element (remote URL), and a page-level
+`quiz` (interactive pop quiz); see sections 4.6c to 4.6e of
+[`olf-dsl/DSL_SPEC.md`](olf-dsl/DSL_SPEC.md). This stdlib starter kit does not.
+
+**Not yet supported by the DSL** (the starter kit; `flashcard` is in the full engine, see above) — `flashcard`, `poll`,
 `group`, per-element rotation, and `page.tools` (Calculator etc.) are deferred to
 a future version. See
 [`constraints/deferred-features-not-in-dsl.md`](constraints/deferred-features-not-in-dsl.md)
